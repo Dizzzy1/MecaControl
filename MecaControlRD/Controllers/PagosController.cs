@@ -15,13 +15,18 @@ public class PagosController(PagoService pagoService) : ControllerBase
         return Ok(resultado);
     }
 
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(int id)
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Put(int id, Pago pago)
     {
-        var resultado = await pagoService.Buscar(id);
+        if (id != pago.PagoId)
+        {
+            return BadRequest("El ID no coincide.");
+        }
+
+        var resultado = await pagoService.Guardar(pago);
+
         return Ok(resultado);
     }
-
     [HttpPost]
     public async Task<IActionResult> Post(Pago pago)
     {

@@ -1,0 +1,293 @@
+﻿@page "/pagos"
+@using MecaControlRD.Blazor.Models
+@using MecaControlRD.Blazor.Services
+@using Microsoft.AspNetCore.Components.Forms
+@inject PagoApiService PagoService
+
+<PageTitle>Gestión de Pagos</PageTitle>
+
+<h3>Gestión de Pagos</h3>
+
+<p class="text-muted">
+    Administra los pagos registrados en MecaControlRD.
+</p>
+
+@if (cargando)
+{
+    <div class="alert alert-info">
+        Cargando pagos...
+    </div>
+}
+else if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-danger">
+        @error
+        <button class="btn btn-sm btn-outline-danger ms-2"
+                @onclick="CargarPagos">
+            Reintentar
+        </button>
+    </div>
+}
+else
+{
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5>Pagos registrados</h5>
+
+        <button class="btn btn-outline-primary"
+                @onclick="CargarPagos">
+            Actualizar lista
+        </button>
+    </div>
+
+    @if (pagos.Count == 0)
+    {
+        <div class="alert alert-warning">
+            No hay pagos registrados.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Trabajo ID</th>
+                        <th>Fecha de pago</th>
+                        <th>Monto</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var pago in pagos)
+                    {
+                        <tr @key="pago.PagoId">
+                            <td>@pago.PagoId</td>
+                            <td>@pago.TrabajoId</td>
+                            <td>
+                                @(pago.FechaPago?.ToString("dd/MM/yyyy")
+                                    ?? "Sin fecha")
+                            </td>
+                            <td>
+                                @pago.Monto
+                            </td>
+                            <td>
+                                <button class="btn btn-warning btn-sm me-1"
+                                        @onclick="() => Editar(pago)">
+                                    Editar
+                                </button>
+
+                                <button class="btn btn-danger btn-sm"
+                                        @onclick="() => Eliminar(pago.PagoId)">
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}
+
+<hr />
+
+<h4>@(editando ? "Editar pago" : "Registrar nuevo pago")</h4>
+
+<EditForm Model="nuevoPago" OnValidSubmit="Guardar">
+
+    <div class="mb-3">
+        <label class="form-label">Trabajo ID</label>
+
+        <InputNumber class="form-control"
+                     @bind-Value="nuevoPago.TrabajoId" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Monto</label>
+
+        <InputNumber class="form-control"
+                     @bind-Value="nuevoPago.Monto" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha de pago</label>
+
+        <InputDate class="form-control"
+                   @bind-Value="nuevoPago.FechaPago" />
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary"
+            disabled="@guardando">
+
+        @(guardando
+            ? "Procesando..."
+            : editando ? "Guardar cambios" : "Registrar pago")
+    </button>
+
+    @if (editando)
+    {
+        <button type="button"
+                class="btn btn-secondary ms-2"
+                @onclick="CancelarEdicion"
+                disabled="@guardando">
+            Cancelar
+        </button>
+    }
+
+</EditForm>
+
+@if (!string.IsNullOrEmpty(mensaje))
+{
+    <div class="alert alert-info mt-3">
+        @mensaje
+    </div>
+}
+
+@code {
+
+    private List<PagoDTO> pagos = new();
+
+    private PagoDTO nuevoPago = new();
+
+    private bool cargando = true;
+    private bool guardando = false;
+    private bool editando = false;
+
+    private string error = string.Empty;
+    private string mensaje = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CargarPagos();
+    }
+
+    // CONSULTAR PAGOS
+    private async Task CargarPagos()
+    {
+        try
+        {
+            cargando = true;
+            error = string.Empty;
+
+            pagos = await PagoService.ObtenerPagosAsync()
+                    ?? new List<PagoDTO>();
+        }
+        catch (Exception ex)
+        {
+            error = "Error al cargar los pagos: " + ex.Message;
+        }
+        finally
+        {
+            cargando = false;
+        }
+    }
+
+    // REGISTRAR O ACTUALIZAR
+    private async Task Guardar()
+    {
+        try
+        {
+            guardando = true;
+            mensaje = string.Empty;
+
+            bool resultado;
+
+            if (editando)
+            {
+                resultado = await PagoService.ActualizarPagoAsync(
+                    nuevoPago.PagoId,
+                    nuevoPago
+                );
+            }
+            else
+            {
+                resultado = await PagoService.CrearPagoAsync(
+                    nuevoPago
+                );
+            }
+
+            if (resultado)
+            {
+                mensaje = editando
+                    ? "Pago actualizado correctamente."
+                    : "Pago registrado correctamente.";
+
+                nuevoPago = new PagoDTO();
+                editando = false;
+
+                await CargarPagos();
+            }
+            else
+            {
+                mensaje = "No se pudo guardar el pago.";
+            }
+        }
+        catch (Exception ex)
+        {
+            mensaje = "Error al guardar el pago: " + ex.Message;
+        }
+        finally
+        {
+            guardando = false;
+        }
+    }
+
+    // EDITAR
+    private void Editar(PagoDTO pago)
+    {
+        nuevoPago = new PagoDTO
+        {
+            PagoId = pago.PagoId,
+            TrabajoId = pago.TrabajoId,
+            FechaPago = pago.FechaPago,
+            Monto = pago.Monto
+        };
+
+        editando = true;
+        mensaje = string.Empty;
+        error = string.Empty;
+    }
+
+    // CANCELAR EDICIÓN
+    private void CancelarEdicion()
+    {
+        nuevoPago = new PagoDTO();
+        editando = false;
+        mensaje = string.Empty;
+    }
+
+    // ELIMINAR
+    private async Task Eliminar(int id)
+    {
+        try
+        {
+            mensaje = string.Empty;
+
+            bool resultado =
+                await PagoService.EliminarPagoAsync(id);
+
+            if (resultado)
+            {
+                mensaje = "Pago eliminado correctamente.";
+
+                if (editando && nuevoPago.PagoId == id)
+                {
+                    CancelarEdicion();
+                }
+
+                await CargarPagos();
+            }
+            else
+            {
+                mensaje = "No se pudo eliminar el pago.";
+            }
+        }
+        catch (Exception ex)
+        {
+            mensaje = "Error al eliminar el pago: " + ex.Message;
+        }
+    }
+}

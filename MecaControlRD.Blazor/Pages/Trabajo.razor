@@ -1,0 +1,405 @@
+﻿@page "/trabajos"
+@using MecaControlRD.Blazor.Models
+@using MecaControlRD.Blazor.Services
+@inject TrabajoApiService TrabajoService
+@inject VehiculosApiService VehiculosService
+@inject ServicioApiService ServicioService
+
+<PageTitle>Gestión de Trabajos</PageTitle>
+
+<h3>Gestión de Trabajos</h3>
+
+<p class="text-muted">
+    Administra los trabajos realizados en el taller mecánico.
+</p>
+
+@if (cargando)
+{
+    <div class="alert alert-info">Cargando trabajos...</div>
+}
+else if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-danger">
+        @error
+        <button class="btn btn-sm btn-outline-danger ms-2"
+                @onclick="Inicializar">
+            Reintentar
+        </button>
+    </div>
+}
+else
+{
+    <div class="d-flex justify-content-between mb-3">
+        <h5>Trabajos registrados</h5>
+
+        <button class="btn btn-outline-primary"
+                @onclick="CargarTrabajos">
+            Actualizar lista
+        </button>
+    </div>
+
+    @if (trabajos.Count == 0)
+    {
+        <div class="alert alert-warning">
+            No hay trabajos registrados.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Vehículo</th>
+                        <th>Servicio</th>
+                        <th>Fecha ingreso</th>
+                        <th>Fecha salida</th>
+                        <th>Descripción</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var trabajo in trabajos)
+                    {
+                        <tr @key="trabajo.TrabajoId">
+                            <td>@trabajo.TrabajoId</td>
+                            <td>@trabajo.VehiculoId</td>
+                            <td>@trabajo.ServiciosId</td>
+
+                            <td>
+                                @(trabajo.FechaIngreso?.ToString("dd/MM/yyyy") ?? "-")
+                            </td>
+
+                            <td>
+                                @(trabajo.FechaSalida?.ToString("dd/MM/yyyy") ?? "-")
+                            </td>
+
+                            <td>@trabajo.Descripcion</td>
+
+                            <td>
+                                @(trabajo.Total?.ToString("N2") ?? "0.00")
+                            </td>
+
+                            <td>@trabajo.Estado</td>
+
+                            <td>
+                                <button class="btn btn-warning btn-sm me-1"
+                                        @onclick="() => Editar(trabajo)">
+                                    Editar
+                                </button>
+
+                                <button class="btn btn-danger btn-sm"
+                                        @onclick="() => Eliminar(trabajo.TrabajoId)">
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}
+
+<hr />
+
+<h4>@(editando ? "Editar trabajo" : "Registrar nuevo trabajo")</h4>
+
+<EditForm Model="nuevoTrabajo" OnValidSubmit="Guardar">
+
+    <div class="mb-3">
+        <label class="form-label">Vehículo</label>
+
+        <InputSelect class="form-select"
+                     @bind-Value="nuevoTrabajo.VehiculoId">
+
+            <option value="">Seleccione un vehículo</option>
+
+            @foreach (var vehiculo in vehiculos)
+            {
+                <option value="@vehiculo.VehiculoId">
+                    Vehículo #@vehiculo.VehiculoId
+                </option>
+            }
+        </InputSelect>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Servicio</label>
+
+        <InputSelect class="form-select"
+                     @bind-Value="nuevoTrabajo.ServiciosId">
+
+            <option value="">Seleccione un servicio</option>
+
+            @foreach (var servicio in servicios)
+            {
+                <option value="@servicio.ServiciosId">
+                    @servicio.NombreServicio
+                </option>
+            }
+        </InputSelect>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Fecha de ingreso</label>
+
+            <InputDate class="form-control"
+                       @bind-Value="nuevoTrabajo.FechaIngreso" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Fecha de salida</label>
+
+            <InputDate class="form-control"
+                       @bind-Value="nuevoTrabajo.FechaSalida" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+
+        <InputTextArea class="form-control"
+                       @bind-Value="nuevoTrabajo.Descripcion" />
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Costo mano de obra</label>
+
+            <InputNumber class="form-control"
+                         @bind-Value="nuevoTrabajo.CostoManoObra"
+                         @bind-Value:after="CalcularTotal" />
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Costo repuestos</label>
+
+            <InputNumber class="form-control"
+                         @bind-Value="nuevoTrabajo.CostoRepuestos"
+                         @bind-Value:after="CalcularTotal" />
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Total</label>
+
+            <InputNumber class="form-control"
+                         @bind-Value="nuevoTrabajo.Total"
+                         readonly />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Estado</label>
+
+        <InputSelect class="form-select"
+                     @bind-Value="nuevoTrabajo.Estado">
+
+            <option value="">Seleccione un estado</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Completado">Completado</option>
+            <option value="Cancelado">Cancelado</option>
+        </InputSelect>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary"
+            disabled="@guardando">
+
+        @(guardando
+            ? "Procesando..."
+            : editando ? "Guardar cambios" : "Registrar trabajo")
+    </button>
+
+    @if (editando)
+    {
+        <button type="button"
+                class="btn btn-secondary ms-2"
+                @onclick="CancelarEdicion"
+                disabled="@guardando">
+            Cancelar
+        </button>
+    }
+
+</EditForm>
+
+@if (!string.IsNullOrEmpty(mensaje))
+{
+    <div class="alert alert-info mt-3">
+        @mensaje
+    </div>
+}
+
+@code {
+    private List<TrabajoDTO> trabajos = new();
+    private List<VehiculoDTO> vehiculos = new();
+    private List<ServicioDTO> servicios = new();
+
+    private TrabajoDTO nuevoTrabajo = new();
+
+    private bool cargando = true;
+    private bool guardando = false;
+    private bool editando = false;
+
+    private string error = string.Empty;
+    private string mensaje = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Inicializar();
+    }
+
+    // CARGAR DATOS INICIALES
+    private async Task Inicializar()
+    {
+        try
+        {
+            cargando = true;
+            error = string.Empty;
+
+            await CargarTrabajos();
+
+            vehiculos = await VehiculosService.ObtenerVehiculosAsync();
+            servicios = await ServicioService.ObtenerServiciosAsync();
+        }
+        catch (Exception ex)
+        {
+            error = "Error al cargar información: " + ex.Message;
+        }
+        finally
+        {
+            cargando = false;
+        }
+    }
+
+    // CONSULTAR TRABAJOS
+    private async Task CargarTrabajos()
+    {
+        trabajos = await TrabajoService.ObtenerTrabajosAsync();
+    }
+
+    // CALCULAR TOTAL
+    private void CalcularTotal()
+    {
+        nuevoTrabajo.Total =
+            (nuevoTrabajo.CostoManoObra ?? 0) +
+            (nuevoTrabajo.CostoRepuestos ?? 0);
+    }
+
+    // GUARDAR
+    private async Task Guardar()
+    {
+        try
+        {
+            guardando = true;
+            mensaje = string.Empty;
+
+            CalcularTotal();
+
+            bool resultado;
+
+            if (editando)
+            {
+                resultado = await TrabajoService.ActualizarTrabajoAsync(
+                    nuevoTrabajo.TrabajoId, nuevoTrabajo);
+            }
+            else
+            {
+                resultado = await TrabajoService.CrearTrabajoAsync(
+                    nuevoTrabajo);
+            }
+
+            if (resultado)
+            {
+                mensaje = editando
+                    ? "Trabajo actualizado correctamente."
+                    : "Trabajo registrado correctamente.";
+
+                nuevoTrabajo = new TrabajoDTO();
+                editando = false;
+
+                await CargarTrabajos();
+            }
+            else
+            {
+                mensaje = "No se pudo guardar el trabajo.";
+            }
+        }
+        catch (Exception ex)
+        {
+            mensaje = "Error al guardar: " + ex.Message;
+        }
+        finally
+        {
+            guardando = false;
+        }
+    }
+
+    // EDITAR
+    private void Editar(TrabajoDTO trabajo)
+    {
+        nuevoTrabajo = new TrabajoDTO
+        {
+            TrabajoId = trabajo.TrabajoId,
+            VehiculoId = trabajo.VehiculoId,
+            ServiciosId = trabajo.ServiciosId,
+            FechaIngreso = trabajo.FechaIngreso,
+            FechaSalida = trabajo.FechaSalida,
+            Descripcion = trabajo.Descripcion,
+            CostoManoObra = trabajo.CostoManoObra,
+            CostoRepuestos = trabajo.CostoRepuestos,
+            Total = trabajo.Total,
+            Estado = trabajo.Estado
+        };
+
+        editando = true;
+        mensaje = string.Empty;
+        error = string.Empty;
+    }
+
+    // CANCELAR
+    private void CancelarEdicion()
+    {
+        nuevoTrabajo = new TrabajoDTO();
+        editando = false;
+        mensaje = string.Empty;
+    }
+
+    // ELIMINAR
+    private async Task Eliminar(int id)
+    {
+        try
+        {
+            mensaje = string.Empty;
+
+            bool resultado =
+                await TrabajoService.EliminarTrabajoAsync(id);
+
+            if (resultado)
+            {
+                mensaje = "Trabajo eliminado correctamente.";
+
+                if (editando && nuevoTrabajo.TrabajoId == id)
+                {
+                    CancelarEdicion();
+                }
+
+                await CargarTrabajos();
+            }
+            else
+            {
+                mensaje = "No se pudo eliminar el trabajo.";
+            }
+        }
+        catch (Exception ex)
+        {
+            mensaje = "Error al eliminar: " + ex.Message;
+        }
+    }
+}

@@ -1,0 +1,264 @@
+﻿@page "/vehiculos"
+@using MecaControlRD.Blazor.Models
+@using MecaControlRD.Blazor.Services
+@inject VehiculosApiService VehiculosService
+
+<h3>Gestión de vehículos</h3>
+
+@if (cargando)
+{
+    <p>Consultando vehículos...</p>
+}
+else if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+@if (!string.IsNullOrEmpty(mensaje))
+{
+    <div class="alert alert-info">@mensaje</div>
+}
+
+<div class="card p-3 mb-4">
+    <h5>@(editando ? "Editar vehículo" : "Registrar vehículo")</h5>
+
+    <EditForm Model="nuevoVehiculo" OnValidSubmit="GuardarVehiculo">
+
+        <div class="mb-3">
+            <label>Cliente ID</label>
+            <InputNumber class="form-control"
+                         @bind-Value="nuevoVehiculo.ClienteId" />
+        </div>
+
+        <div class="mb-3">
+            <label>Marca</label>
+            <InputText class="form-control"
+                       @bind-Value="nuevoVehiculo.Marca" />
+        </div>
+
+        <div class="mb-3">
+            <label>Modelo</label>
+            <InputText class="form-control"
+                       @bind-Value="nuevoVehiculo.Modelo" />
+        </div>
+
+        <div class="mb-3">
+            <label>Año</label>
+            <InputNumber class="form-control"
+                         @bind-Value="nuevoVehiculo.Anio" />
+        </div>
+
+        <div class="mb-3">
+            <label>Placa</label>
+            <InputText class="form-control"
+                       @bind-Value="nuevoVehiculo.Placa" />
+        </div>
+
+        <div class="mb-3">
+            <label>Color</label>
+            <InputText class="form-control"
+                       @bind-Value="nuevoVehiculo.Color" />
+        </div>
+
+        <button type="submit" class="btn btn-primary"
+                disabled="@guardando">
+            @(guardando ? "Guardando..." :
+              editando ? "Actualizar vehículo" : "Guardar vehículo")
+        </button>
+
+        @if (editando)
+        {
+            <button type="button" class="btn btn-secondary ms-2"
+                    @onclick="CancelarEdicion">
+                Cancelar
+            </button>
+        }
+    </EditForm>
+</div>
+
+<h4>Listado de vehículos</h4>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente ID</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Año</th>
+                <th>Placa</th>
+                <th>Color</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var vehiculo in vehiculos)
+            {
+                <tr>
+                    <td>@vehiculo.VehiculoId</td>
+                    <td>@vehiculo.ClienteId</td>
+                    <td>@vehiculo.Marca</td>
+                    <td>@vehiculo.Modelo</td>
+                    <td>@vehiculo.Anio</td>
+                    <td>@vehiculo.Placa</td>
+                    <td>@vehiculo.Color</td>
+                    <td>
+                        <button class="btn btn-warning btn-sm"
+                                @onclick="() => EditarVehiculo(vehiculo)">
+                            Editar
+                        </button>
+
+                        <button class="btn btn-danger btn-sm ms-1"
+                                @onclick="() => EliminarVehiculo(vehiculo.VehiculoId)">
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private List<VehiculoDTO> vehiculos = new();
+    private VehiculoDTO nuevoVehiculo = new();
+
+    private bool cargando = true;
+    private bool guardando = false;
+    private bool editando = false;
+
+    private string error = string.Empty;
+    private string mensaje = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CargarVehiculos();
+    }
+
+    private async Task CargarVehiculos()
+    {
+        try
+        {
+            cargando = true;
+            error = string.Empty;
+
+            vehiculos = await VehiculosService.ObtenerVehiculosAsync();
+        }
+        catch (Exception ex)
+        {
+            error = "No se pudieron cargar los vehículos: " + ex.Message;
+        }
+        finally
+        {
+            cargando = false;
+        }
+    }
+
+    private async Task GuardarVehiculo()
+    {
+        try
+        {
+            guardando = true;
+            error = string.Empty;
+            mensaje = string.Empty;
+
+            bool resultado;
+
+            if (editando)
+            {
+                resultado = await VehiculosService
+                    .ActualizarVehiculoAsync(nuevoVehiculo);
+            }
+            else
+            {
+                resultado = await VehiculosService
+                    .CrearVehiculoAsync(nuevoVehiculo);
+            }
+
+            if (resultado)
+            {
+                mensaje = editando
+                    ? "Vehículo actualizado correctamente."
+                    : "Vehículo registrado correctamente.";
+
+                nuevoVehiculo = new VehiculoDTO();
+                editando = false;
+
+                await CargarVehiculos();
+            }
+            else
+            {
+                mensaje = "No se pudo completar la operación.";
+            }
+        }
+        catch (Exception ex)
+        {
+            error = "Error al guardar: " + ex.Message;
+        }
+        finally
+        {
+            guardando = false;
+        }
+    }
+
+    private void EditarVehiculo(VehiculoDTO vehiculo)
+    {
+        nuevoVehiculo = new VehiculoDTO
+        {
+            VehiculoId = vehiculo.VehiculoId,
+            ClienteId = vehiculo.ClienteId,
+            Marca = vehiculo.Marca,
+            Modelo = vehiculo.Modelo,
+            Anio = vehiculo.Anio,
+            Placa = vehiculo.Placa,
+            Color = vehiculo.Color
+        };
+
+        editando = true;
+        mensaje = string.Empty;
+        error = string.Empty;
+    }
+
+private async Task EliminarVehiculo(int id)
+{
+    try
+    {
+        error = string.Empty;
+        mensaje = string.Empty;
+
+        bool resultado =
+            await VehiculosService.EliminarVehiculoAsync(id);
+
+        if (resultado)
+        {
+            mensaje = "Vehículo eliminado correctamente.";
+
+            if (editando && nuevoVehiculo.VehiculoId == id)
+            {
+                CancelarEdicion();
+            }
+
+            await CargarVehiculos();
+        }
+        else
+        {
+            mensaje = "No se pudo eliminar el vehículo. "
+                + "Puede tener trabajos asociados.";
+        }
+    }
+    catch (Exception ex)
+    {
+        error = "Error al eliminar el vehículo: " + ex.Message;
+    }
+}
+
+    private void CancelarEdicion()
+    {
+        nuevoVehiculo = new VehiculoDTO();
+        editando = false;
+        mensaje = string.Empty;
+        error = string.Empty;
+    }
+}

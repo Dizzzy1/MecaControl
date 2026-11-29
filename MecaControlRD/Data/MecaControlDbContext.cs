@@ -91,6 +91,7 @@ public partial class MecaControlDbContext : DbContext
                 .HasColumnName("TrabajoID");
             entity.Property(e => e.CostoManoObra).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.CostoRepuestos).HasColumnType("decimal(10, 2)");
+            entity.Property(e => e.Total).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.Descripcion).HasMaxLength(100);
             entity.Property(e => e.Estado).HasMaxLength(50);
             entity.Property(e => e.ServiciosId).HasColumnName("ServiciosID");

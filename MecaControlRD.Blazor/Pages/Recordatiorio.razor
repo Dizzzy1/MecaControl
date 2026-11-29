@@ -1,0 +1,281 @@
+﻿@page "/recordatorios"
+@using MecaControlRD.Blazor.Models
+@using MecaControlRD.Blazor.Services
+@inject RecordatorioApiService RecordatorioService
+
+<PageTitle>Gestión de Recordatorios</PageTitle>
+
+<h3>Gestión de Recordatorios</h3>
+
+<p class="text-muted">
+    Administra los recordatorios de los trabajos.
+</p>
+
+@if (cargando)
+{
+    <div class="alert alert-info">
+        Cargando recordatorios...
+    </div>
+}
+else if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-danger">
+        @error
+        <button class="btn btn-sm btn-outline-danger ms-2"
+                @onclick="CargarRecordatorios">
+            Reintentar
+        </button>
+    </div>
+}
+else
+{
+    <div class="d-flex justify-content-between mb-3">
+        <h5>Recordatorios registrados</h5>
+
+        <button class="btn btn-outline-primary"
+                @onclick="CargarRecordatorios">
+            Actualizar lista
+        </button>
+    </div>
+
+    @if (recordatorios.Count == 0)
+    {
+        <div class="alert alert-warning">
+            No hay recordatorios registrados.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Trabajo ID</th>
+                        <th>Fecha de envío</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var recordatorio in recordatorios)
+                    {
+                        <tr @key="recordatorio.RecordatorioId">
+                            <td>@recordatorio.RecordatorioId</td>
+                            <td>@(recordatorio.TrabajoId?.ToString() ?? "Sin trabajo")</td>
+                            <td>
+                                @(recordatorio.FechaEnvio?.ToString("dd/MM/yyyy")
+                                    ?? "Sin fecha")
+                            </td>
+                            <td>
+                                <button class="btn btn-warning btn-sm me-1"
+                                        @onclick="() => Editar(recordatorio)">
+                                    Editar
+                                </button>
+
+                                <button class="btn btn-danger btn-sm"
+                                        @onclick="() => Eliminar(recordatorio.RecordatorioId)">
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}
+
+<hr />
+
+<h4>@(editando ? "Editar recordatorio" : "Registrar recordatorio")</h4>
+
+<EditForm Model="nuevoRecordatorio" OnValidSubmit="Guardar">
+
+    <div class="mb-3">
+        <label class="form-label">Trabajo ID</label>
+
+        <InputNumber class="form-control"
+                     @bind-Value="nuevoRecordatorio.TrabajoId" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha de envío</label>
+
+        <InputDate class="form-control"
+                   @bind-Value="nuevoRecordatorio.FechaEnvio" />
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary"
+            disabled="@guardando">
+
+        @(guardando
+            ? "Procesando..."
+            : editando ? "Guardar cambios" : "Registrar recordatorio")
+    </button>
+
+    @if (editando)
+    {
+        <button type="button"
+                class="btn btn-secondary ms-2"
+                @onclick="CancelarEdicion"
+                disabled="@guardando">
+            Cancelar
+        </button>
+    }
+
+</EditForm>
+
+@if (!string.IsNullOrEmpty(mensaje))
+{
+    <div class="alert alert-info mt-3">
+        @mensaje
+    </div>
+}
+
+@code {
+    private List<RecordatorioDTO> recordatorios = new();
+
+    private RecordatorioDTO nuevoRecordatorio = new();
+
+    private bool cargando = true;
+    private bool guardando = false;
+    private bool editando = false;
+
+    private string error = string.Empty;
+    private string mensaje = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CargarRecordatorios();
+    }
+
+    // CONSULTAR
+    private async Task CargarRecordatorios()
+    {
+        try
+        {
+            cargando = true;
+            error = string.Empty;
+
+            recordatorios =
+                await RecordatorioService.ObtenerRecordatoriosAsync()
+                ?? new List<RecordatorioDTO>();
+        }
+        catch (Exception ex)
+        {
+            error = "Error al cargar recordatorios: " + ex.Message;
+        }
+        finally
+        {
+            cargando = false;
+        }
+    }
+
+    // REGISTRAR O ACTUALIZAR
+    private async Task Guardar()
+    {
+        try
+        {
+            guardando = true;
+            mensaje = string.Empty;
+
+            bool resultado;
+
+            if (editando)
+            {
+                resultado =
+                    await RecordatorioService.ActualizarRecordatorioAsync(
+                        nuevoRecordatorio.RecordatorioId,
+                        nuevoRecordatorio);
+            }
+            else
+            {
+                resultado =
+                    await RecordatorioService.CrearRecordatorioAsync(
+                        nuevoRecordatorio);
+            }
+
+            if (resultado)
+            {
+                mensaje = editando
+                    ? "Recordatorio actualizado correctamente."
+                    : "Recordatorio registrado correctamente.";
+
+                nuevoRecordatorio = new RecordatorioDTO();
+                editando = false;
+
+                await CargarRecordatorios();
+            }
+            else
+            {
+                mensaje = "No se pudo guardar el recordatorio.";
+            }
+        }
+        catch (Exception ex)
+        {
+            mensaje = "Error al guardar: " + ex.Message;
+        }
+        finally
+        {
+            guardando = false;
+        }
+    }
+
+    // EDITAR
+    private void Editar(RecordatorioDTO recordatorio)
+    {
+        nuevoRecordatorio = new RecordatorioDTO
+        {
+            RecordatorioId = recordatorio.RecordatorioId,
+            TrabajoId = recordatorio.TrabajoId,
+            FechaEnvio = recordatorio.FechaEnvio
+        };
+
+        editando = true;
+        mensaje = string.Empty;
+        error = string.Empty;
+    }
+
+    // CANCELAR
+    private void CancelarEdicion()
+    {
+        nuevoRecordatorio = new RecordatorioDTO();
+        editando = false;
+        mensaje = string.Empty;
+    }
+
+    // ELIMINAR
+    private async Task Eliminar(int id)
+    {
+        try
+        {
+            mensaje = string.Empty;
+
+            bool resultado =
+                await RecordatorioService.EliminarRecordatorioAsync(id);
+
+            if (resultado)
+            {
+                mensaje = "Recordatorio eliminado correctamente.";
+
+                if (editando &&
+                    nuevoRecordatorio.RecordatorioId == id)
+                {
+                    CancelarEdicion();
+                }
+
+                await CargarRecordatorios();
+            }
+            else
+            {
+                mensaje = "No se pudo eliminar el recordatorio.";
+            }
+        }
+        catch (Exception ex)
+        {
+            mensaje = "Error al eliminar: " + ex.Message;
+        }
+    }
+}

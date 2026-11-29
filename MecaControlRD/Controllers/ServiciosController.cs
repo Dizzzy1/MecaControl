@@ -15,10 +15,16 @@ public class ServiciosController(ServicioService servicioService) : ControllerBa
         return Ok(resultado);
     }
 
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(int id)
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Put(int id, Servicio servicio)
     {
-        var resultado = await servicioService.Buscar(id);
+        if (id != servicio.ServiciosId)
+        {
+            return BadRequest("El ID no coincide.");
+        }
+
+        var resultado = await servicioService.Guardar(servicio);
+
         return Ok(resultado);
     }
 

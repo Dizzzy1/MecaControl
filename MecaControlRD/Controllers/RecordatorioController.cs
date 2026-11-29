@@ -17,10 +17,16 @@ public class RecordatoriosController(
         return Ok(resultado);
     }
 
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(int id)
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Put(int id, Recordatorio recordatorio)
     {
-        var resultado = await recordatorioService.Buscar(id);
+        if (id != recordatorio.RecordatorioId)
+        {
+            return BadRequest("El ID no coincide.");
+        }
+
+        var resultado = await recordatorioService.Guardar(recordatorio);
+
         return Ok(resultado);
     }
 

@@ -1,0 +1,311 @@
+﻿@page "/usuarios"
+@using MecaControlRD.Blazor.Models
+@using MecaControlRD.Blazor.Services
+@inject UsuarioApiService UsuarioService
+
+<PageTitle>Gestión de Usuarios</PageTitle>
+
+<h3>Gestión de Usuarios</h3>
+
+<p class="text-muted">
+    Administra los usuarios del sistema MecaControlRD.
+</p>
+
+@if (cargando)
+{
+    <div class="alert alert-info">
+        Cargando usuarios...
+    </div>
+}
+else if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-danger">
+        @error
+
+        <button class="btn btn-sm btn-outline-danger ms-2"
+                @onclick="CargarUsuarios">
+            Reintentar
+        </button>
+    </div>
+}
+else
+{
+    <div class="d-flex justify-content-between mb-3">
+        <h5>Usuarios registrados</h5>
+
+        <button class="btn btn-outline-primary"
+                @onclick="CargarUsuarios">
+            Actualizar lista
+        </button>
+    </div>
+
+    @if (usuarios.Count == 0)
+    {
+        <div class="alert alert-warning">
+            No hay usuarios registrados.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var usuario in usuarios)
+                    {
+                        <tr @key="usuario.UsuarioId">
+                            <td>@usuario.UsuarioId</td>
+                            <td>@usuario.Nombre</td>
+                            <td>@usuario.Correo</td>
+                            <td>@usuario.Rol</td>
+
+                            <td>
+                                <button class="btn btn-warning btn-sm me-1"
+                                        @onclick="() => Editar(usuario)">
+                                    Editar
+                                </button>
+
+                                <button class="btn btn-danger btn-sm"
+                                        @onclick="() => Eliminar(usuario.UsuarioId)">
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+}
+
+<hr />
+
+<h4>
+    @(editando ? "Editar usuario" : "Registrar usuario")
+</h4>
+
+<EditForm Model="nuevoUsuario" OnValidSubmit="Guardar">
+
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+
+        <InputText class="form-control"
+                   @bind-Value="nuevoUsuario.Nombre" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+
+        <InputText class="form-control"
+                   type="email"
+                   @bind-Value="nuevoUsuario.Correo" />
+    </div>
+
+    @if (!editando)
+    {
+        <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+
+            <InputText class="form-control"
+                       type="password"
+                       @bind-Value="nuevoUsuario.Contrasenia" />
+        </div>
+    }
+
+    <div class="mb-3">
+        <label class="form-label">Rol</label>
+
+        <InputSelect class="form-select"
+                     @bind-Value="nuevoUsuario.Rol">
+
+            <option value="">Seleccione un rol</option>
+            <option value="Administrador">Administrador</option>
+            <option value="Empleado">Empleado</option>
+            <option value="Mecanico">Mecánico</option>
+
+        </InputSelect>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary"
+            disabled="@guardando">
+
+        @(guardando
+            ? "Procesando..."
+            : editando ? "Guardar cambios" : "Registrar usuario")
+    </button>
+
+    @if (editando)
+    {
+        <button type="button"
+                class="btn btn-secondary ms-2"
+                @onclick="CancelarEdicion"
+                disabled="@guardando">
+            Cancelar
+        </button>
+    }
+
+</EditForm>
+
+@if (!string.IsNullOrEmpty(mensaje))
+{
+    <div class="alert alert-info mt-3">
+        @mensaje
+    </div>
+}
+
+@code {
+
+    private List<UsuarioDTO> usuarios = new();
+
+    private UsuarioDTO nuevoUsuario = new();
+
+    private bool cargando = true;
+    private bool guardando = false;
+    private bool editando = false;
+
+    private string error = string.Empty;
+    private string mensaje = string.Empty;
+
+    // INICIALIZAR
+    protected override async Task OnInitializedAsync()
+    {
+        await CargarUsuarios();
+    }
+
+    // CONSULTAR USUARIOS
+    private async Task CargarUsuarios()
+    {
+        try
+        {
+            cargando = true;
+            error = string.Empty;
+
+            usuarios = await UsuarioService.ObtenerUsuariosAsync();
+        }
+        catch (Exception ex)
+        {
+            error = "Error al cargar usuarios: " + ex.Message;
+        }
+        finally
+        {
+            cargando = false;
+        }
+    }
+
+    // REGISTRAR O ACTUALIZAR
+    private async Task Guardar()
+    {
+        try
+        {
+            guardando = true;
+            mensaje = string.Empty;
+
+            bool resultado;
+
+            if (editando)
+            {
+                resultado = await UsuarioService.ActualizarUsuarioAsync(
+                    nuevoUsuario.UsuarioId,
+                    nuevoUsuario);
+            }
+            else
+            {
+                resultado = await UsuarioService.CrearUsuarioAsync(
+                    nuevoUsuario);
+            }
+
+            if (resultado)
+            {
+                mensaje = editando
+                    ? "Usuario actualizado correctamente."
+                    : "Usuario registrado correctamente.";
+
+                nuevoUsuario = new UsuarioDTO();
+                editando = false;
+
+                await CargarUsuarios();
+            }
+            else
+            {
+                mensaje = "No se pudo guardar el usuario.";
+            }
+        }
+        catch (Exception ex)
+        {
+            mensaje = "Error al guardar: " + ex.Message;
+        }
+        finally
+        {
+            guardando = false;
+        }
+    }
+
+    // EDITAR
+    private void Editar(UsuarioDTO usuario)
+    {
+        nuevoUsuario = new UsuarioDTO
+        {
+            UsuarioId = usuario.UsuarioId,
+            Nombre = usuario.Nombre,
+            Correo = usuario.Correo,
+            Rol = usuario.Rol,
+            Contrasenia = null
+        };
+
+        editando = true;
+        mensaje = string.Empty;
+        error = string.Empty;
+    }
+
+    // CANCELAR EDICIÓN
+    private void CancelarEdicion()
+    {
+        nuevoUsuario = new UsuarioDTO();
+        editando = false;
+        mensaje = string.Empty;
+    }
+
+    // ELIMINAR
+    private async Task Eliminar(int id)
+    {
+        try
+        {
+            mensaje = string.Empty;
+
+            bool resultado =
+                await UsuarioService.EliminarUsuarioAsync(id);
+
+            if (resultado)
+            {
+                mensaje = "Usuario eliminado correctamente.";
+
+                if (editando && nuevoUsuario.UsuarioId == id)
+                {
+                    CancelarEdicion();
+                }
+
+                await CargarUsuarios();
+            }
+            else
+            {
+                mensaje = "No se pudo eliminar el usuario.";
+            }
+        }
+        catch (Exception ex)
+        {
+            mensaje = "Error al eliminar: " + ex.Message;
+        }
+    }
+}

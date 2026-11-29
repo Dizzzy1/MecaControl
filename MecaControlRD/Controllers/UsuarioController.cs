@@ -25,9 +25,12 @@ public class UsuariosController(UsuarioService usuarioService) : ControllerBase
         return Ok(usuarios);
     }
 
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(int id)
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Actualizar(int id, UsuarioDTO usuarioDTO)
     {
+        if (id != usuarioDTO.UsuarioId)
+            return BadRequest("El ID no coincide.");
+
         var resultado = await usuarioService.Buscar(id);
 
         if (resultado.Value == null)
@@ -35,14 +38,16 @@ public class UsuariosController(UsuarioService usuarioService) : ControllerBase
 
         var usuario = resultado.Value;
 
-        var usuarioDTO = new UsuarioDTO(
-            usuario.UsuarioId,
-            usuario.Nombre,
-            usuario.Correo,
-            usuario.Rol
-        );
+        usuario.Nombre = usuarioDTO.Nombre;
+        usuario.Correo = usuarioDTO.Correo;
+        usuario.Rol = usuarioDTO.Rol;
 
-        return Ok(usuarioDTO);
+        var actualizado = await usuarioService.Guardar(usuario);
+
+        if (!actualizado.IsSuccess)
+            return BadRequest("No se pudo actualizar el usuario.");
+
+        return Ok("Usuario actualizado correctamente.");
     }
 
     [HttpPost]

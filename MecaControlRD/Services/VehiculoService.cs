@@ -77,7 +77,6 @@ public class VehiculoService(
             .AsNoTracking()
             .ToListAsync();
     }
-
     public async Task<Result> Eliminar(int vehiculoId)
     {
         await using var contexto =
@@ -89,4 +88,13 @@ public class VehiculoService(
 
         return Result.Success(eliminado);
     }
+    public async Task<bool> TieneTrabajosAsociados(int vehiculoId)
+    {
+        await using var contexto =
+            await contextFactory.CreateDbContextAsync();
+
+        return await contexto.Trabajos
+            .AnyAsync(t => t.VehiculoId == vehiculoId);
+    }
+
 }

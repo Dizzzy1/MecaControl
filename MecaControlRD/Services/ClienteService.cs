@@ -12,20 +12,16 @@ public class ClienteService(
 {
     public async Task<Result> Guardar(Cliente cliente)
     {
-        if (await Existe(cliente.ClienteId))
+        if (!await Existe(cliente.ClienteId))
+        {
+            var inserto = await Insertar(cliente);
+            return Result.Success(inserto);
+        }
+        else
         {
             var modifico = await Modificar(cliente);
-
-            return modifico
-                ? Result.Success(true)
-                : Result.Failure("No se pudo modificar el cliente.");
+            return Result.Success(modifico);
         }
-
-        var inserto = await Insertar(cliente);
-
-        return inserto
-            ? Result.Success(true)
-            : Result.Failure("No se pudo insertar el cliente.");
     }
 
     private async Task<bool> Existe(int clienteId)
@@ -87,8 +83,6 @@ public class ClienteService(
             .Where(c => c.ClienteId == clienteId)
             .ExecuteDeleteAsync() > 0;
 
-        return eliminado
-            ? Result.Success(true)
-            : Result.Failure("No se encontró el cliente.");
+        return Result.Success(eliminado);
     }
 }
