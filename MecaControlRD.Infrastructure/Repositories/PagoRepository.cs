@@ -1,31 +1,21 @@
-﻿using Aplicada1.Core;
-using MecaControlRD.Data;
-using MecaControlRD.Models;
+﻿using MecaControlRD.Application.Interfaces;
+using MecaControlRD.Domain.Entities;
+using MecaControlRD.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
-namespace MecaControlRD.Services;
+namespace MecaControlRD.Infrastructure.Repositories;
 
-public class PagoService(
+public class PagoRepository(
     IDbContextFactory<MecaControlDbContext> contextFactory
-) : IServiceResult<Pago, int>
+) : IPagoRepository
 {
-    public async Task<Result> Guardar(Pago pago)
+    public async Task<bool> Guardar(Pago pago)
     {
-        var existe = await Existe(pago.PagoId);
+        if (!await Existe(pago.PagoId))
+            return await Insertar(pago);
 
-        bool resultado;
-
-        if (existe)
-        {
-            resultado = await Modificar(pago);
-        }
-        else
-        {
-            resultado = await Insertar(pago);
-        }
-
-        return Result.Success(resultado);
+        return await Modificar(pago);
     }
 
     private async Task<bool> Existe(int pagoId)
@@ -57,7 +47,7 @@ public class PagoService(
         return await contexto.SaveChangesAsync() > 0;
     }
 
-    public async Task<Result<Pago?>> Buscar(int pagoId)
+    public async Task<Pago?> Buscar(int pagoId)
     {
         await using var contexto =
             await contextFactory.CreateDbContextAsync();
@@ -66,7 +56,7 @@ public class PagoService(
             .FirstOrDefaultAsync(p => p.PagoId == pagoId);
     }
 
-    public async Task<Result<List<Pago>>> GetList(
+    public async Task<List<Pago>> GetList(
         Expression<Func<Pago, bool>> criterio)
     {
         await using var contexto =
@@ -78,15 +68,13 @@ public class PagoService(
             .ToListAsync();
     }
 
-    public async Task<Result> Eliminar(int pagoId)
+    public async Task<bool> Eliminar(int pagoId)
     {
         await using var contexto =
             await contextFactory.CreateDbContextAsync();
 
-        var eliminado = await contexto.Pagos
+        return await contexto.Pagos
             .Where(p => p.PagoId == pagoId)
             .ExecuteDeleteAsync() > 0;
-
-        return Result.Success(eliminado);
     }
 }

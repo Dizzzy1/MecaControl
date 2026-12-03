@@ -1,6 +1,8 @@
+using MecaControlRD.Application.Interfaces;
+using MecaControlRD.Application.Services;
+using MecaControlRD.Infrastructure.Repositories;
+using MecaControlRD.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using MecaControlRD.Data;
-using MecaControlRD.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,13 +27,21 @@ builder.Services.AddDbContextFactory<MecaControlDbContext>(
 );
 
 // Servicios
+builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
 builder.Services.AddScoped<ClienteService>();
+builder.Services.AddScoped<IVehiculoRepository, VehiculoRepository>();
 builder.Services.AddScoped<VehiculoService>();
+builder.Services.AddScoped<IServicioRepository, ServicioRepository>();
 builder.Services.AddScoped<ServicioService>();
-builder.Services.AddScoped<TrabajoService>();
-builder.Services.AddScoped<RecordatorioService>();
+builder.Services.AddScoped<IPagoRepository, PagoRepository>();
 builder.Services.AddScoped<PagoService>();
+builder.Services.AddScoped<IRecordatorioRepository, RecordatorioRepository>();
+builder.Services.AddScoped<RecordatorioService>();
+builder.Services.AddScoped<ITrabajoRepository, TrabajoRepository>();
+builder.Services.AddScoped<TrabajoService>();
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<UsuarioService>();
+
 
 // CORS
 builder.Services.AddCors(options =>

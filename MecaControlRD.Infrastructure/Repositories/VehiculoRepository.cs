@@ -1,31 +1,21 @@
-﻿using Aplicada1.Core;
-using MecaControlRD.Data;
-using MecaControlRD.Models;
+﻿using MecaControlRD.Application.Interfaces;
+using MecaControlRD.Domain.Entities;
+using MecaControlRD.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
-namespace MecaControlRD.Services;
+namespace MecaControlRD.Infrastructure.Repositories;
 
-public class VehiculoService(
+public class VehiculoRepository(
     IDbContextFactory<MecaControlDbContext> contextFactory
-) : IServiceResult<Vehiculo, int>
+) : IVehiculoRepository
 {
-    public async Task<Result> Guardar(Vehiculo vehiculo)
+    public async Task<bool> Guardar(Vehiculo vehiculo)
     {
-        var existe = await Existe(vehiculo.VehiculoId);
+        if (!await Existe(vehiculo.VehiculoId))
+            return await Insertar(vehiculo);
 
-        bool resultado;
-
-        if (existe)
-        {
-            resultado = await Modificar(vehiculo);
-        }
-        else
-        {
-            resultado = await Insertar(vehiculo);
-        }
-
-        return Result.Success(resultado);
+        return await Modificar(vehiculo);
     }
 
     private async Task<bool> Existe(int vehiculoId)
@@ -57,7 +47,7 @@ public class VehiculoService(
         return await contexto.SaveChangesAsync() > 0;
     }
 
-    public async Task<Result<Vehiculo?>> Buscar(int vehiculoId)
+    public async Task<Vehiculo?> Buscar(int vehiculoId)
     {
         await using var contexto =
             await contextFactory.CreateDbContextAsync();
@@ -66,7 +56,7 @@ public class VehiculoService(
             .FirstOrDefaultAsync(v => v.VehiculoId == vehiculoId);
     }
 
-    public async Task<Result<List<Vehiculo>>> GetList(
+    public async Task<List<Vehiculo>> GetList(
         Expression<Func<Vehiculo, bool>> criterio)
     {
         await using var contexto =
@@ -77,17 +67,17 @@ public class VehiculoService(
             .AsNoTracking()
             .ToListAsync();
     }
-    public async Task<Result> Eliminar(int vehiculoId)
+
+    public async Task<bool> Eliminar(int vehiculoId)
     {
         await using var contexto =
             await contextFactory.CreateDbContextAsync();
 
-        var eliminado = await contexto.Vehiculos
+        return await contexto.Vehiculos
             .Where(v => v.VehiculoId == vehiculoId)
             .ExecuteDeleteAsync() > 0;
-
-        return Result.Success(eliminado);
     }
+
     public async Task<bool> TieneTrabajosAsociados(int vehiculoId)
     {
         await using var contexto =
@@ -96,5 +86,4 @@ public class VehiculoService(
         return await contexto.Trabajos
             .AnyAsync(t => t.VehiculoId == vehiculoId);
     }
-
 }

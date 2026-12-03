@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using MecaControlRD.Models;
-using MecaControlRD.Services;
-
+using MecaControlRD.Domain.Entities;
+using MecaControlRD.Application.Services;
 namespace MecaControlRD.Controllers;
 
 [ApiController]

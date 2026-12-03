@@ -1,31 +1,21 @@
-﻿using Aplicada1.Core;
-using MecaControlRD.Data;
-using MecaControlRD.Models;
+﻿using MecaControlRD.Application.Interfaces;
+using MecaControlRD.Domain.Entities;
+using MecaControlRD.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
-namespace MecaControlRD.Services;
+namespace MecaControlRD.Infrastructure.Repositories;
 
-public class RecordatorioService(
+public class RecordatorioRepository(
     IDbContextFactory<MecaControlDbContext> contextFactory
-) : IServiceResult<Recordatorio, int>
+) : IRecordatorioRepository
 {
-    public async Task<Result> Guardar(Recordatorio recordatorio)
+    public async Task<bool> Guardar(Recordatorio recordatorio)
     {
-        var existe = await Existe(recordatorio.RecordatorioId);
+        if (!await Existe(recordatorio.RecordatorioId))
+            return await Insertar(recordatorio);
 
-        bool resultado;
-
-        if (existe)
-        {
-            resultado = await Modificar(recordatorio);
-        }
-        else
-        {
-            resultado = await Insertar(recordatorio);
-        }
-
-        return Result.Success(resultado);
+        return await Modificar(recordatorio);
     }
 
     private async Task<bool> Existe(int recordatorioId)
@@ -57,7 +47,7 @@ public class RecordatorioService(
         return await contexto.SaveChangesAsync() > 0;
     }
 
-    public async Task<Result<Recordatorio?>> Buscar(int recordatorioId)
+    public async Task<Recordatorio?> Buscar(int recordatorioId)
     {
         await using var contexto =
             await contextFactory.CreateDbContextAsync();
@@ -66,7 +56,7 @@ public class RecordatorioService(
             .FirstOrDefaultAsync(r => r.RecordatorioId == recordatorioId);
     }
 
-    public async Task<Result<List<Recordatorio>>> GetList(
+    public async Task<List<Recordatorio>> GetList(
         Expression<Func<Recordatorio, bool>> criterio)
     {
         await using var contexto =
@@ -78,15 +68,13 @@ public class RecordatorioService(
             .ToListAsync();
     }
 
-    public async Task<Result> Eliminar(int recordatorioId)
+    public async Task<bool> Eliminar(int recordatorioId)
     {
         await using var contexto =
             await contextFactory.CreateDbContextAsync();
 
-        var eliminado = await contexto.Recordatorios
+        return await contexto.Recordatorios
             .Where(r => r.RecordatorioId == recordatorioId)
             .ExecuteDeleteAsync() > 0;
-
-        return Result.Success(eliminado);
     }
 }

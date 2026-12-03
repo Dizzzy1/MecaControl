@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using MecaControlRD.Models;
+using MecaControlRD.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace MecaControlRD.Data;
+namespace MecaControlRD.Infrastructure.Persistence;
 
 public partial class MecaControlDbContext : DbContext
 {
@@ -91,7 +91,7 @@ public partial class MecaControlDbContext : DbContext
                 .HasColumnName("TrabajoID");
             entity.Property(e => e.CostoManoObra).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.CostoRepuestos).HasColumnType("decimal(10, 2)");
-            entity.Property(e => e.Total).HasColumnType("decimal(10, 2)");
+            entity.Property(e => e.Total).HasColumnType("decimal(18, 2)");
             entity.Property(e => e.Descripcion).HasMaxLength(100);
             entity.Property(e => e.Estado).HasMaxLength(50);
             entity.Property(e => e.ServiciosId).HasColumnName("ServiciosID");

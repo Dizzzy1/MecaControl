@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace MecaControlRD.Models;
+namespace MecaControlRD.Domain.Entities;
 
 public partial class Recordatorio
 {

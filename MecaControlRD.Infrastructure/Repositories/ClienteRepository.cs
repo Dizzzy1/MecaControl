@@ -1,27 +1,23 @@
-﻿using Aplicada1.Core;
-using MecaControlRD.Data;
-using MecaControlRD.Models;
+﻿using MecaControlRD.Application.Interfaces;
+using MecaControlRD.Domain.Entities;
+using MecaControlRD.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
-namespace MecaControlRD.Services;
+namespace MecaControlRD.Infrastructure.Repositories;
 
-public class ClienteService(
+public class ClienteRepository(
     IDbContextFactory<MecaControlDbContext> contextFactory
-) : IServiceResult<Cliente, int>
+) : IClienteRepository
 {
-    public async Task<Result> Guardar(Cliente cliente)
+    public async Task<bool> Guardar(Cliente cliente)
     {
         if (!await Existe(cliente.ClienteId))
         {
-            var inserto = await Insertar(cliente);
-            return Result.Success(inserto);
+            return await Insertar(cliente);
         }
-        else
-        {
-            var modifico = await Modificar(cliente);
-            return Result.Success(modifico);
-        }
+
+        return await Modificar(cliente);
     }
 
     private async Task<bool> Existe(int clienteId)
@@ -53,7 +49,7 @@ public class ClienteService(
         return await contexto.SaveChangesAsync() > 0;
     }
 
-    public async Task<Result<Cliente?>> Buscar(int clienteId)
+    public async Task<Cliente?> Buscar(int clienteId)
     {
         await using var contexto =
             await contextFactory.CreateDbContextAsync();
@@ -62,7 +58,7 @@ public class ClienteService(
             .FirstOrDefaultAsync(c => c.ClienteId == clienteId);
     }
 
-    public async Task<Result<List<Cliente>>> GetList(
+    public async Task<List<Cliente>> GetList(
         Expression<Func<Cliente, bool>> criterio)
     {
         await using var contexto =
@@ -74,15 +70,13 @@ public class ClienteService(
             .ToListAsync();
     }
 
-    public async Task<Result> Eliminar(int clienteId)
+    public async Task<bool> Eliminar(int clienteId)
     {
         await using var contexto =
             await contextFactory.CreateDbContextAsync();
 
-        var eliminado = await contexto.Clientes
+        return await contexto.Clientes
             .Where(c => c.ClienteId == clienteId)
             .ExecuteDeleteAsync() > 0;
-
-        return Result.Success(eliminado);
     }
 }
