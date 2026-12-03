@@ -7,5 +7,6 @@
   <Project Path="MecaControlRD.Domain/MecaControlRD.Domain.csproj" Id="bae87ee5-7041-49b1-bc90-92b06deb9f2b" />
   <Project Path="MecaControlRD.Infrastructure/MecaControlRD.Infrastructure.csproj" Id="3a4eff58-f794-4969-9e55-e2cc369640e9" />
   <Project Path="MecaControlRD.Tests/MecaControlRD.Tests.csproj" />
+  <Project Path="MecaControlRD.WinForm/MecaControlRD.WinForm.csproj" Id="1cac9eb2-42c1-4fa9-8d21-e3c7ae182d77" />
   <Project Path="MecaControlRD/MecaControlRD.csproj" />
 </Solution>
