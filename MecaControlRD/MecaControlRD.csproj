@@ -79,12 +79,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Data\" />
-    <Folder Include="Models\" />
-    <Folder Include="Services\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\MecaControlRD.Application\MecaControlRD.Application.csproj" />
     <ProjectReference Include="..\MecaControlRD.Infrastructure\MecaControlRD.Infrastructure.csproj" />
   </ItemGroup>
