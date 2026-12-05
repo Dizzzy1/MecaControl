@@ -39,12 +39,12 @@
             txtTelefono = new TextBox();
             txtApellido = new TextBox();
             txtNombre = new TextBox();
-            dataGridView1 = new DataGridView();
+            dgvClientes = new DataGridView();
             btnEditarCliente = new Button();
             btnEliminarCliente = new Button();
             btnLimpiar = new Button();
             pnlGestionClientes2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvClientes).BeginInit();
             SuspendLayout();
             // 
             // lblRegistrarClientes
@@ -163,13 +163,21 @@
             txtNombre.Size = new Size(150, 23);
             txtNombre.TabIndex = 2;
             // 
-            // dataGridView1
+            // dgvClientes
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(90, 473);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(839, 502);
-            dataGridView1.TabIndex = 6;
+            dgvClientes.AllowUserToAddRows = false;
+            dgvClientes.AllowUserToDeleteRows = false;
+            dgvClientes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvClientes.BackgroundColor = Color.White;
+            dgvClientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvClientes.Location = new Point(90, 473);
+            dgvClientes.MultiSelect = false;
+            dgvClientes.Name = "dgvClientes";
+            dgvClientes.ReadOnly = true;
+            dgvClientes.RowHeadersVisible = false;
+            dgvClientes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvClientes.Size = new Size(839, 502);
+            dgvClientes.TabIndex = 6;
             // 
             // btnEditarCliente
             // 
@@ -214,14 +222,14 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1156, 652);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvClientes);
             Controls.Add(pnlGestionClientes2);
             Name = "FormClientes";
             Text = "FormClientes";
             Load += FormClientes_Load;
             pnlGestionClientes2.ResumeLayout(false);
             pnlGestionClientes2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvClientes).EndInit();
             ResumeLayout(false);
         }
 
@@ -238,7 +246,7 @@
         private TextBox txtApellido;
         private TextBox txtNombre;
         private Button btnRegistrarCliente;
-        private DataGridView dataGridView1;
+        private DataGridView dgvClientes;
         private Button btnLimpiar;
         private Button btnEliminarCliente;
         private Button btnEditarCliente;
