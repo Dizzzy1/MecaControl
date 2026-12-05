@@ -51,7 +51,7 @@ public partial class MecaControlDbContext : DbContext
             entity.HasKey(e => e.PagoId).HasName("PK__Pagos__F00B61583BD9ED00");
 
             entity.Property(e => e.PagoId)
-                .ValueGeneratedNever()
+                .UseIdentityColumn(1, 1)
                 .HasColumnName("PagoID");
             entity.Property(e => e.Monto).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.TrabajoId).HasColumnName("TrabajoID");
@@ -62,7 +62,7 @@ public partial class MecaControlDbContext : DbContext
             entity.HasKey(e => e.RecordatorioId).HasName("PK__Recordat__9E994608E71575E7");
 
             entity.Property(e => e.RecordatorioId)
-                .ValueGeneratedNever()
+                .UseIdentityColumn(1, 1)
                 .HasColumnName("RecordatorioID");
             entity.Property(e => e.TrabajoId).HasColumnName("TrabajoID");
         });
@@ -72,7 +72,7 @@ public partial class MecaControlDbContext : DbContext
             entity.HasKey(e => e.ServiciosId).HasName("PK__Servicio__ED7749BA64835AD0");
 
             entity.Property(e => e.ServiciosId)
-                .ValueGeneratedNever()
+                .UseIdentityColumn(1, 1)
                 .HasColumnName("ServiciosID");
             entity.Property(e => e.NombreServicio).HasMaxLength(100);
             entity.Property(e => e.PrecioBase).HasColumnType("money");
@@ -86,7 +86,7 @@ public partial class MecaControlDbContext : DbContext
             entity.HasKey(e => e.TrabajoId).HasName("PK__Trabajos__FCD3CD5E1EE0121C");
 
             entity.Property(e => e.TrabajoId)
-                .ValueGeneratedNever()
+                .UseIdentityColumn(1, 1)
                 .HasColumnName("TrabajoID");
             entity.Property(e => e.CostoManoObra).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.CostoRepuestos).HasColumnType("decimal(10, 2)");
@@ -112,7 +112,7 @@ public partial class MecaControlDbContext : DbContext
             entity.ToTable("Usuario");
 
             entity.Property(e => e.UsuarioId)
-                .ValueGeneratedNever()
+                .UseIdentityColumn(1, 1)
                 .HasColumnName("UsuarioID");
             entity.Property(e => e.Contrasenia)
                 .HasMaxLength(110)
@@ -129,7 +129,7 @@ public partial class MecaControlDbContext : DbContext
             entity.HasKey(e => e.VehiculoId).HasName("PK__Vehiculo__AA0886206523DC15");
 
             entity.Property(e => e.VehiculoId)
-                .ValueGeneratedNever()
+                .UseIdentityColumn(1, 1)
                 .HasColumnName("VehiculoID");
             entity.Property(e => e.Color).HasMaxLength(50);
             entity.Property(e => e.Marca).HasMaxLength(50);

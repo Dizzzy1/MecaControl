@@ -61,5 +61,24 @@ namespace MecaControlRD.WinForm
         {
 
         }
+
+        private void btnVehiculos_Click(object sender, EventArgs e)
+        {
+            pnlCardClientes.Visible = false;
+            pnlCardVehiculos.Visible = false;
+            pnlCardTrabajos.Visible = false;
+            pnlCardPagos.Visible = false;
+
+            FormVehiculos formulario = new FormVehiculos();
+
+            formulario.TopLevel = false;
+            formulario.FormBorderStyle = FormBorderStyle.None;
+            formulario.Dock = DockStyle.Fill;
+
+            pnlActividadReciente.Controls.Clear();
+            pnlActividadReciente.Controls.Add(formulario);
+
+            formulario.Show();
+        }
     }
 }

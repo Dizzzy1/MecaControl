@@ -30,9 +30,6 @@
         {
             pnlMenu = new Panel();
             btnPagos = new Button();
-            btnRecordatorios = new Button();
-            btnTrabajos = new Button();
-            btnServicios = new Button();
             btnVehiculos = new Button();
             btnClientes = new Button();
             btnInicio1 = new Button();
@@ -57,6 +54,9 @@
             pnlEncabezado = new Panel();
             lblWelcome = new Label();
             lblTitulo = new Label();
+            btnServicios = new Button();
+            btnTrabajos = new Button();
+            btnRecordatorios = new Button();
             pnlMenu.SuspendLayout();
             pnlContenido.SuspendLayout();
             pnlActividadReciente.SuspendLayout();
@@ -71,10 +71,10 @@
             // pnlMenu
             // 
             pnlMenu.BackColor = Color.SteelBlue;
-            pnlMenu.Controls.Add(btnPagos);
             pnlMenu.Controls.Add(btnRecordatorios);
             pnlMenu.Controls.Add(btnTrabajos);
             pnlMenu.Controls.Add(btnServicios);
+            pnlMenu.Controls.Add(btnPagos);
             pnlMenu.Controls.Add(btnVehiculos);
             pnlMenu.Controls.Add(btnClientes);
             pnlMenu.Controls.Add(btnInicio1);
@@ -92,58 +92,13 @@
             btnPagos.FlatStyle = FlatStyle.Flat;
             btnPagos.Font = new Font("Segoe UI", 12F);
             btnPagos.ForeColor = Color.White;
-            btnPagos.Location = new Point(0, 241);
+            btnPagos.Location = new Point(0, 136);
             btnPagos.Name = "btnPagos";
             btnPagos.Size = new Size(200, 35);
             btnPagos.TabIndex = 18;
             btnPagos.Text = "Pagos";
             btnPagos.TextAlign = ContentAlignment.MiddleLeft;
             btnPagos.UseVisualStyleBackColor = false;
-            // 
-            // btnRecordatorios
-            // 
-            btnRecordatorios.BackColor = Color.SteelBlue;
-            btnRecordatorios.Dock = DockStyle.Top;
-            btnRecordatorios.FlatStyle = FlatStyle.Flat;
-            btnRecordatorios.Font = new Font("Segoe UI", 12F);
-            btnRecordatorios.ForeColor = Color.White;
-            btnRecordatorios.Location = new Point(0, 206);
-            btnRecordatorios.Name = "btnRecordatorios";
-            btnRecordatorios.Size = new Size(200, 35);
-            btnRecordatorios.TabIndex = 17;
-            btnRecordatorios.Text = "Recordatorios";
-            btnRecordatorios.TextAlign = ContentAlignment.MiddleLeft;
-            btnRecordatorios.UseVisualStyleBackColor = false;
-            // 
-            // btnTrabajos
-            // 
-            btnTrabajos.BackColor = Color.SteelBlue;
-            btnTrabajos.Dock = DockStyle.Top;
-            btnTrabajos.FlatStyle = FlatStyle.Flat;
-            btnTrabajos.Font = new Font("Segoe UI", 12F);
-            btnTrabajos.ForeColor = Color.White;
-            btnTrabajos.Location = new Point(0, 171);
-            btnTrabajos.Name = "btnTrabajos";
-            btnTrabajos.Size = new Size(200, 35);
-            btnTrabajos.TabIndex = 16;
-            btnTrabajos.Text = "Trabajos";
-            btnTrabajos.TextAlign = ContentAlignment.MiddleLeft;
-            btnTrabajos.UseVisualStyleBackColor = false;
-            // 
-            // btnServicios
-            // 
-            btnServicios.BackColor = Color.SteelBlue;
-            btnServicios.Dock = DockStyle.Top;
-            btnServicios.FlatStyle = FlatStyle.Flat;
-            btnServicios.Font = new Font("Segoe UI", 12F);
-            btnServicios.ForeColor = Color.White;
-            btnServicios.Location = new Point(0, 136);
-            btnServicios.Name = "btnServicios";
-            btnServicios.Size = new Size(200, 35);
-            btnServicios.TabIndex = 15;
-            btnServicios.Text = "Servicios";
-            btnServicios.TextAlign = ContentAlignment.MiddleLeft;
-            btnServicios.UseVisualStyleBackColor = false;
             // 
             // btnVehiculos
             // 
@@ -159,6 +114,7 @@
             btnVehiculos.Text = "Vehiculos";
             btnVehiculos.TextAlign = ContentAlignment.MiddleLeft;
             btnVehiculos.UseVisualStyleBackColor = false;
+            btnVehiculos.Click += btnVehiculos_Click;
             // 
             // btnClientes
             // 
@@ -431,6 +387,51 @@
             lblTitulo.TabIndex = 0;
             lblTitulo.Text = "Panel principal";
             // 
+            // btnServicios
+            // 
+            btnServicios.BackColor = Color.SteelBlue;
+            btnServicios.Dock = DockStyle.Top;
+            btnServicios.FlatStyle = FlatStyle.Flat;
+            btnServicios.Font = new Font("Segoe UI", 12F);
+            btnServicios.ForeColor = Color.White;
+            btnServicios.Location = new Point(0, 171);
+            btnServicios.Name = "btnServicios";
+            btnServicios.Size = new Size(200, 35);
+            btnServicios.TabIndex = 19;
+            btnServicios.Text = "Servicios";
+            btnServicios.TextAlign = ContentAlignment.MiddleLeft;
+            btnServicios.UseVisualStyleBackColor = false;
+            // 
+            // btnTrabajos
+            // 
+            btnTrabajos.BackColor = Color.SteelBlue;
+            btnTrabajos.Dock = DockStyle.Top;
+            btnTrabajos.FlatStyle = FlatStyle.Flat;
+            btnTrabajos.Font = new Font("Segoe UI", 12F);
+            btnTrabajos.ForeColor = Color.White;
+            btnTrabajos.Location = new Point(0, 206);
+            btnTrabajos.Name = "btnTrabajos";
+            btnTrabajos.Size = new Size(200, 35);
+            btnTrabajos.TabIndex = 20;
+            btnTrabajos.Text = "Trabajos";
+            btnTrabajos.TextAlign = ContentAlignment.MiddleLeft;
+            btnTrabajos.UseVisualStyleBackColor = false;
+            // 
+            // btnRecordatorios
+            // 
+            btnRecordatorios.BackColor = Color.SteelBlue;
+            btnRecordatorios.Dock = DockStyle.Top;
+            btnRecordatorios.FlatStyle = FlatStyle.Flat;
+            btnRecordatorios.Font = new Font("Segoe UI", 12F);
+            btnRecordatorios.ForeColor = Color.White;
+            btnRecordatorios.Location = new Point(0, 241);
+            btnRecordatorios.Name = "btnRecordatorios";
+            btnRecordatorios.Size = new Size(200, 35);
+            btnRecordatorios.TabIndex = 21;
+            btnRecordatorios.Text = "Recordatorios";
+            btnRecordatorios.TextAlign = ContentAlignment.MiddleLeft;
+            btnRecordatorios.UseVisualStyleBackColor = false;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -486,13 +487,13 @@
         private Label lblTotalClientes;
         private Button btnInicio1;
         private Button btnPagos;
-        private Button btnRecordatorios;
-        private Button btnTrabajos;
-        private Button btnServicios;
         private Button btnVehiculos;
         private Button btnClientes;
         private Panel pnlActividadReciente;
         private DataGridView dgvActividadReciente;
         private Label label1;
+        private Button btnRecordatorios;
+        private Button btnTrabajos;
+        private Button btnServicios;
     }
 }

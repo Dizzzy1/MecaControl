@@ -91,10 +91,9 @@
             pnlGestionClientes2.Controls.Add(txtApellido);
             pnlGestionClientes2.Controls.Add(txtNombre);
             pnlGestionClientes2.Controls.Add(lblNombre);
-            pnlGestionClientes2.Dock = DockStyle.Fill;
-            pnlGestionClientes2.Location = new Point(0, 0);
+            pnlGestionClientes2.Location = new Point(15, 17);
             pnlGestionClientes2.Name = "pnlGestionClientes2";
-            pnlGestionClientes2.Size = new Size(637, 418);
+            pnlGestionClientes2.Size = new Size(631, 433);
             pnlGestionClientes2.TabIndex = 5;
             // 
             // btnLimpiar
@@ -226,9 +225,10 @@
             // pnlRegistro
             // 
             pnlRegistro.Controls.Add(pnlGestionClientes2);
-            pnlRegistro.Location = new Point(21, 32);
+            pnlRegistro.Dock = DockStyle.Fill;
+            pnlRegistro.Location = new Point(0, 0);
             pnlRegistro.Name = "pnlRegistro";
-            pnlRegistro.Size = new Size(637, 418);
+            pnlRegistro.Size = new Size(1253, 1049);
             pnlRegistro.TabIndex = 7;
             // 
             // panel1

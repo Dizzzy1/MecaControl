@@ -374,5 +374,6 @@ namespace MecaControlRD.WinForm
             public string? Direccion { get; set; }
             public DateOnly? Fecharegistro { get; set; }
         }
+
     }
 }
