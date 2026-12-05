@@ -6,5 +6,55 @@ namespace MecaControlRD.WinForm
         {
             InitializeComponent();
         }
+
+        private void btnTrabajos_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnClientes_Click(object sender, EventArgs e)
+
+        {
+
+
+        }
+
+        private void btnServicios_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnInicio1_Click(object sender, EventArgs e)
+        {
+            pnlCardClientes.Visible = true;
+            pnlCardVehiculos.Visible = true;
+            pnlCardTrabajos.Visible = true;
+            pnlCardPagos.Visible = true;
+
+            pnlActividadReciente.Controls.Clear();
+
+            lblTitulo.Text = "Panel principal";
+        }
+
+        private void btnClientes_Click_1(object sender, EventArgs e)
+        {
+            pnlCardClientes.Visible = false;
+            pnlCardVehiculos.Visible = false;
+            pnlCardTrabajos.Visible = false;
+            pnlCardPagos.Visible = false;
+
+            FormClientes formulario = new FormClientes();
+
+            formulario.TopLevel = false;
+            formulario.FormBorderStyle = FormBorderStyle.None;
+            formulario.Dock = DockStyle.Fill;
+
+            pnlActividadReciente.Controls.Clear();
+            pnlActividadReciente.Controls.Add(formulario);
+
+            formulario.Show();
+
+            lblTitulo.Text = "Gestión de Clientes";
+        }
     }
 }
