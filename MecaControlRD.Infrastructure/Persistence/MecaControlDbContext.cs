@@ -31,9 +31,8 @@ public partial class MecaControlDbContext : DbContext
         modelBuilder.Entity<Cliente>(entity =>
         {
             entity.HasKey(e => e.ClienteId).HasName("PK__Clientes__71ABD0A73EDA885B");
-
             entity.Property(e => e.ClienteId)
-                .ValueGeneratedNever()
+                .UseIdentityColumn(1, 1)
                 .HasColumnName("ClienteID");
             entity.Property(e => e.Apellido)
                 .HasMaxLength(50)

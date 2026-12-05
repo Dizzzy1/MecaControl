@@ -56,5 +56,10 @@ namespace MecaControlRD.WinForm
 
             lblTitulo.Text = "Gestión de Clientes";
         }
+
+        private void pnlContenido_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

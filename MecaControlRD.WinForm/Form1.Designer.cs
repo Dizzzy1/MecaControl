@@ -82,7 +82,7 @@
             pnlMenu.Dock = DockStyle.Left;
             pnlMenu.Location = new Point(0, 0);
             pnlMenu.Name = "pnlMenu";
-            pnlMenu.Size = new Size(200, 623);
+            pnlMenu.Size = new Size(200, 795);
             pnlMenu.TabIndex = 0;
             // 
             // btnPagos
@@ -212,7 +212,7 @@
             btnInicio.ForeColor = Color.White;
             btnInicio.Location = new Point(200, 0);
             btnInicio.Name = "btnInicio";
-            btnInicio.Size = new Size(896, 623);
+            btnInicio.Size = new Size(1250, 795);
             btnInicio.TabIndex = 2;
             btnInicio.Text = "Inicio";
             btnInicio.TextAlign = ContentAlignment.MiddleLeft;
@@ -229,17 +229,19 @@
             pnlContenido.Dock = DockStyle.Fill;
             pnlContenido.Location = new Point(200, 0);
             pnlContenido.Name = "pnlContenido";
-            pnlContenido.Size = new Size(896, 623);
+            pnlContenido.Size = new Size(1250, 795);
             pnlContenido.TabIndex = 10;
+            pnlContenido.Paint += pnlContenido_Paint;
             // 
             // pnlActividadReciente
             // 
             pnlActividadReciente.BackColor = Color.White;
             pnlActividadReciente.Controls.Add(dgvActividadReciente);
             pnlActividadReciente.Controls.Add(label1);
-            pnlActividadReciente.Location = new Point(9, 241);
+            pnlActividadReciente.Location = new Point(19, 241);
             pnlActividadReciente.Name = "pnlActividadReciente";
-            pnlActividadReciente.Size = new Size(875, 370);
+            pnlActividadReciente.Padding = new Padding(8);
+            pnlActividadReciente.Size = new Size(1267, 509);
             pnlActividadReciente.TabIndex = 4;
             // 
             // dgvActividadReciente
@@ -260,7 +262,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 11F);
             label1.ForeColor = SystemColors.ControlDarkDark;
-            label1.Location = new Point(13, 15);
+            label1.Location = new Point(21, 23);
             label1.Name = "label1";
             label1.Size = new Size(133, 20);
             label1.TabIndex = 0;
@@ -402,7 +404,7 @@
             pnlEncabezado.Controls.Add(lblWelcome);
             pnlEncabezado.Controls.Add(lblTitulo);
             pnlEncabezado.Font = new Font("Segoe UI", 18F);
-            pnlEncabezado.Location = new Point(253, 0);
+            pnlEncabezado.Location = new Point(430, 0);
             pnlEncabezado.Name = "pnlEncabezado";
             pnlEncabezado.Size = new Size(790, 94);
             pnlEncabezado.TabIndex = 0;
@@ -434,7 +436,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Silver;
-            ClientSize = new Size(1096, 623);
+            ClientSize = new Size(1450, 795);
             Controls.Add(pnlEncabezado);
             Controls.Add(pnlContenido);
             Controls.Add(btnInicio);
@@ -482,9 +484,6 @@
         private Label lblTotalVehiculos;
         private Label lblVehiculos;
         private Label lblTotalClientes;
-        private Panel pnlActividadReciente;
-        private DataGridView dgvActividadReciente;
-        private Label label1;
         private Button btnInicio1;
         private Button btnPagos;
         private Button btnRecordatorios;
@@ -492,5 +491,8 @@
         private Button btnServicios;
         private Button btnVehiculos;
         private Button btnClientes;
+        private Panel pnlActividadReciente;
+        private DataGridView dgvActividadReciente;
+        private Label label1;
     }
 }
