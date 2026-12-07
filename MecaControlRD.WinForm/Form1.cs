@@ -80,5 +80,63 @@ namespace MecaControlRD.WinForm
 
             formulario.Show();
         }
+
+        private void btnPagos_Click(object sender, EventArgs e)
+        {
+            pnlCardClientes.Visible = false;
+            pnlCardVehiculos.Visible = false;
+            pnlCardTrabajos.Visible = false;
+            pnlCardPagos.Visible = false;
+
+            FormPagos formulario = new FormPagos();
+
+            formulario.TopLevel = false;
+            formulario.FormBorderStyle = FormBorderStyle.None;
+            formulario.Dock = DockStyle.Fill;
+
+            pnlActividadReciente.Controls.Clear();
+            pnlActividadReciente.Controls.Add(formulario);
+
+            formulario.Show();
+
+        }
+
+        private void btnTrabajos_Click_1(object sender, EventArgs e)
+        {
+            pnlCardClientes.Visible = false;
+            pnlCardVehiculos.Visible = false;
+            pnlCardTrabajos.Visible = false;
+            pnlCardPagos.Visible = false;
+
+            FormTrabajos formulario = new FormTrabajos();
+
+            formulario.TopLevel = false;
+            formulario.FormBorderStyle = FormBorderStyle.None;
+            formulario.Dock = DockStyle.Fill;
+
+            pnlActividadReciente.Controls.Clear();
+            pnlActividadReciente.Controls.Add(formulario);
+
+            formulario.Show();
+        }
+
+        private void btnServicios_Click_1(object sender, EventArgs e)
+        {
+            pnlCardClientes.Visible = false;
+            pnlCardVehiculos.Visible = false;
+            pnlCardTrabajos.Visible = false;
+            pnlCardPagos.Visible = false;
+
+            FormServicios formulario = new FormServicios();
+
+            formulario.TopLevel = false;
+            formulario.FormBorderStyle = FormBorderStyle.None;
+            formulario.Dock = DockStyle.Fill;
+
+            pnlActividadReciente.Controls.Clear();
+            pnlActividadReciente.Controls.Add(formulario);
+
+            formulario.Show();
+        }
     }
 }

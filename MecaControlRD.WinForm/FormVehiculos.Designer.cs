@@ -64,16 +64,15 @@
             panel1.Dock = DockStyle.Fill;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1233, 665);
+            panel1.Size = new Size(1222, 594);
             panel1.TabIndex = 2;
-            panel1.Paint += panel1_Paint;
             // 
             // pnldata
             // 
             pnldata.Controls.Add(dgvVehiculos);
-            pnldata.Location = new Point(734, 38);
+            pnldata.Location = new Point(682, 38);
             pnldata.Name = "pnldata";
-            pnldata.Size = new Size(465, 529);
+            pnldata.Size = new Size(506, 483);
             pnldata.TabIndex = 8;
             // 
             // dgvVehiculos
@@ -90,7 +89,7 @@
             dgvVehiculos.ReadOnly = true;
             dgvVehiculos.RowHeadersVisible = false;
             dgvVehiculos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvVehiculos.Size = new Size(465, 529);
+            dgvVehiculos.Size = new Size(506, 483);
             dgvVehiculos.TabIndex = 7;
             // 
             // pnlRegistrarVehiculos
@@ -98,7 +97,7 @@
             pnlRegistrarVehiculos.Controls.Add(pnlGestionVehiculos2);
             pnlRegistrarVehiculos.Location = new Point(29, 38);
             pnlRegistrarVehiculos.Name = "pnlRegistrarVehiculos";
-            pnlRegistrarVehiculos.Size = new Size(654, 529);
+            pnlRegistrarVehiculos.Size = new Size(603, 483);
             pnlRegistrarVehiculos.TabIndex = 7;
             // 
             // pnlGestionVehiculos2
@@ -124,7 +123,7 @@
             pnlGestionVehiculos2.Dock = DockStyle.Fill;
             pnlGestionVehiculos2.Location = new Point(0, 0);
             pnlGestionVehiculos2.Name = "pnlGestionVehiculos2";
-            pnlGestionVehiculos2.Size = new Size(654, 529);
+            pnlGestionVehiculos2.Size = new Size(603, 483);
             pnlGestionVehiculos2.TabIndex = 6;
             // 
             // textBox2
@@ -300,7 +299,7 @@
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(1233, 665);
+            ClientSize = new Size(1222, 594);
             Controls.Add(panel1);
             Name = "FormVehiculos";
             Text = "FormVehiculos";

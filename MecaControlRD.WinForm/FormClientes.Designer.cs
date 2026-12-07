@@ -93,7 +93,7 @@
             pnlGestionClientes2.Controls.Add(lblNombre);
             pnlGestionClientes2.Location = new Point(15, 17);
             pnlGestionClientes2.Name = "pnlGestionClientes2";
-            pnlGestionClientes2.Size = new Size(631, 433);
+            pnlGestionClientes2.Size = new Size(608, 433);
             pnlGestionClientes2.TabIndex = 5;
             // 
             // btnLimpiar
@@ -101,7 +101,7 @@
             btnLimpiar.BackColor = Color.WhiteSmoke;
             btnLimpiar.Cursor = Cursors.Hand;
             btnLimpiar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnLimpiar.Location = new Point(496, 318);
+            btnLimpiar.Location = new Point(475, 318);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(104, 49);
             btnLimpiar.TabIndex = 12;
@@ -114,7 +114,7 @@
             btnEliminarCliente.Cursor = Cursors.Hand;
             btnEliminarCliente.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnEliminarCliente.ForeColor = Color.Black;
-            btnEliminarCliente.Location = new Point(345, 318);
+            btnEliminarCliente.Location = new Point(324, 318);
             btnEliminarCliente.Name = "btnEliminarCliente";
             btnEliminarCliente.Size = new Size(104, 49);
             btnEliminarCliente.TabIndex = 11;
@@ -127,7 +127,7 @@
             btnEditarCliente.Cursor = Cursors.Hand;
             btnEditarCliente.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnEditarCliente.ForeColor = Color.Black;
-            btnEditarCliente.Location = new Point(192, 318);
+            btnEditarCliente.Location = new Point(171, 318);
             btnEditarCliente.Name = "btnEditarCliente";
             btnEditarCliente.Size = new Size(104, 49);
             btnEditarCliente.TabIndex = 10;
@@ -140,7 +140,7 @@
             btnRegistrarCliente.Cursor = Cursors.Hand;
             btnRegistrarCliente.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnRegistrarCliente.ForeColor = Color.Black;
-            btnRegistrarCliente.Location = new Point(47, 318);
+            btnRegistrarCliente.Location = new Point(26, 318);
             btnRegistrarCliente.Name = "btnRegistrarCliente";
             btnRegistrarCliente.Size = new Size(104, 49);
             btnRegistrarCliente.TabIndex = 9;
@@ -219,32 +219,32 @@
             dgvClientes.ReadOnly = true;
             dgvClientes.RowHeadersVisible = false;
             dgvClientes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvClientes.Size = new Size(534, 418);
+            dgvClientes.Size = new Size(534, 433);
             dgvClientes.TabIndex = 6;
             // 
             // pnlRegistro
             // 
+            pnlRegistro.Controls.Add(panel1);
             pnlRegistro.Controls.Add(pnlGestionClientes2);
             pnlRegistro.Dock = DockStyle.Fill;
             pnlRegistro.Location = new Point(0, 0);
             pnlRegistro.Name = "pnlRegistro";
-            pnlRegistro.Size = new Size(1253, 1049);
+            pnlRegistro.Size = new Size(1216, 529);
             pnlRegistro.TabIndex = 7;
             // 
             // panel1
             // 
             panel1.Controls.Add(dgvClientes);
-            panel1.Location = new Point(707, 32);
+            panel1.Location = new Point(657, 17);
             panel1.Name = "panel1";
-            panel1.Size = new Size(534, 418);
+            panel1.Size = new Size(534, 433);
             panel1.TabIndex = 8;
             // 
             // FormClientes
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(1253, 1049);
-            Controls.Add(panel1);
+            ClientSize = new Size(1216, 529);
             Controls.Add(pnlRegistro);
             Name = "FormClientes";
             Text = "FormClientes";

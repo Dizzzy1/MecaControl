@@ -1,8 +1,10 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace MecaControlRD.WinForm
@@ -19,10 +21,10 @@ namespace MecaControlRD.WinForm
             PropertyNameCaseInsensitive = true
         };
 
-        private int? vehiculoSeleccionadoId;
-        private bool cargandoDatos = false;
+        private int? vehiculoSeleccionadoId = null;
+        private VehiculoDTO? vehiculoSeleccionado = null;
+        private bool procesandoVehiculo = false;
 
-        // DTO PARA RECIBIR LOS VEHICULOS DE LA API
         public class VehiculoDTO
         {
             public int VehiculoId { get; set; }
@@ -33,16 +35,21 @@ namespace MecaControlRD.WinForm
             public string? Placa { get; set; }
             public string? Color { get; set; }
         }
+
         public class VehiculosResponse
         {
             public List<VehiculoDTO> Value { get; set; } = new();
         }
+
         public FormVehiculos()
         {
             InitializeComponent();
 
             Load += FormVehiculos_Load;
+
             dgvVehiculos.CellClick += dgvVehiculos_CellClick;
+
+            btnRegistrarVehiculo.Click += btnRegistrarVehiculo_Click;
             btnEditarVehiculo.Click += btnEditarVehiculo_Click;
             btnEliminarVehiculo.Click += btnEliminarVehiculo_Click;
             btnLimpiar2.Click += btnLimpiar2_Click;
@@ -65,10 +72,11 @@ namespace MecaControlRD.WinForm
                 response.EnsureSuccessStatusCode();
 
                 var resultado =
-                    await response.Content.ReadFromJsonAsync<VehiculosResponse>();
+                    await response.Content.ReadFromJsonAsync<VehiculosResponse>(jsonOptions);
 
                 dgvVehiculos.DataSource = resultado?.Value;
 
+                dgvVehiculos.ClearSelection();
             }
             catch (Exception ex)
             {
@@ -80,293 +88,293 @@ namespace MecaControlRD.WinForm
                 );
             }
         }
-        // SELECCIONAR VEHICULO EN EL DATAGRIDVIEW
+
+        // SELECCIONAR VEHICULO (SIN CARGAR LOS CAMPOS)
         private void dgvVehiculos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
                 return;
 
-            if (dgvVehiculos.Rows[e.RowIndex].DataBoundItem is not VehiculoDTO vehiculo)
-                return;
-
-            vehiculoSeleccionadoId = vehiculo.VehiculoId;
-
-            txtClienteID.Text = vehiculo.ClienteId?.ToString() ?? "";
-            txtApellido.Text = vehiculo.Marca ?? "";
-            txtTelefono.Text = vehiculo.Modelo ?? "";
-            txtDireccion.Text = vehiculo.Anio?.ToString() ?? "";
-            textBox1.Text = vehiculo.Placa ?? "";
-            textBox2.Text = vehiculo.Color ?? "";
+            if (dgvVehiculos.Rows[e.RowIndex].DataBoundItem is VehiculoDTO vehiculo)
+            {
+                vehiculoSeleccionado = vehiculo;
+            }
         }
 
-        // VALIDAR DATOS
+        // BOTON EDITAR: CARGAR DATOS EN LOS CAMPOS
+        private void btnEditarVehiculo_Click(object sender, EventArgs e)
+        {
+            if (vehiculoSeleccionado == null)
+            {
+                MessageBox.Show("Seleccione un vehículo para editar.");
+                return;
+            }
+
+            vehiculoSeleccionadoId = vehiculoSeleccionado.VehiculoId;
+
+            txtClienteID.Text =
+                vehiculoSeleccionado.ClienteId?.ToString() ?? "";
+
+            txtApellido.Text =
+                vehiculoSeleccionado.Marca ?? "";
+
+            txtTelefono.Text =
+                vehiculoSeleccionado.Modelo ?? "";
+
+            txtDireccion.Text =
+                vehiculoSeleccionado.Anio?.ToString() ?? "";
+
+            textBox1.Text =
+                vehiculoSeleccionado.Placa ?? "";
+
+            textBox2.Text =
+                vehiculoSeleccionado.Color ?? "";
+
+            btnRegistrarVehiculo.Text = "Confirmar";
+        }
+
+        // REGISTRAR O CONFIRMAR EDICION
+        private async void btnRegistrarVehiculo_Click(object sender, EventArgs e)
+        {
+            if (procesandoVehiculo)
+                return;
+
+            procesandoVehiculo = true;
+            btnRegistrarVehiculo.Enabled = false;
+
+            try
+            {
+                if (vehiculoSeleccionadoId != null)
+                {
+                    await EditarVehiculo();
+                }
+                else
+                {
+                    await RegistrarVehiculo();
+                }
+            }
+            finally
+            {
+                procesandoVehiculo = false;
+                btnRegistrarVehiculo.Enabled = true;
+            }
+        }
+        // VALIDAR CAMPOS
         private bool ValidarCampos(out int clienteId, out int? anio)
         {
             clienteId = 0;
             anio = null;
 
-            if (string.IsNullOrWhiteSpace(txtClienteID.Text) ||
-                string.IsNullOrWhiteSpace(txtApellido.Text) ||
-                string.IsNullOrWhiteSpace(txtTelefono.Text) ||
-                string.IsNullOrWhiteSpace(textBox1.Text) ||
-                string.IsNullOrWhiteSpace(textBox2.Text))
+            if (!int.TryParse(txtClienteID.Text.Trim(), out clienteId))
             {
-                MessageBox.Show(
-                    "Debes completar el ID del cliente, marca, modelo, placa y color.",
-                    "Datos incompletos",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
+                MessageBox.Show("Ingrese un ClienteID válido.");
                 return false;
             }
 
-            if (!int.TryParse(txtClienteID.Text.Trim(), out clienteId) ||
-                clienteId <= 0)
+            if (string.IsNullOrWhiteSpace(txtApellido.Text))
             {
-                MessageBox.Show(
-                    "El ID del cliente debe ser válido.",
-                    "ID incorrecto",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                MessageBox.Show("Ingrese la marca del vehículo.");
+                return false;
+            }
 
+            if (string.IsNullOrWhiteSpace(txtTelefono.Text))
+            {
+                MessageBox.Show("Ingrese el modelo del vehículo.");
                 return false;
             }
 
             if (!string.IsNullOrWhiteSpace(txtDireccion.Text))
             {
-                if (!int.TryParse(txtDireccion.Text.Trim(), out int anioIngresado) ||
-                    anioIngresado <= 0)
+                if (!int.TryParse(txtDireccion.Text.Trim(), out int anioIngresado))
                 {
-                    MessageBox.Show(
-                        "El año debe ser un número válido.",
-                        "Año incorrecto",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-
+                    MessageBox.Show("Ingrese un año válido.");
                     return false;
                 }
 
                 anio = anioIngresado;
             }
 
+            if (string.IsNullOrWhiteSpace(textBox1.Text))
+            {
+                MessageBox.Show("Ingrese la placa del vehículo.");
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(textBox2.Text))
+            {
+                MessageBox.Show("Ingrese el color del vehículo.");
+                return false;
+            }
+
             return true;
         }
 
         // REGISTRAR VEHICULO
-        private async void btnRegistrarVehiculo_Click(object sender, EventArgs e)
+        private async Task RegistrarVehiculo()
         {
             if (!ValidarCampos(out int clienteId, out int? anio))
                 return;
 
+            var nuevoVehiculo = new
+            {
+                ClienteId = clienteId,
+                Marca = txtApellido.Text.Trim(),
+                Modelo = txtTelefono.Text.Trim(),
+                Anio = anio,
+                Placa = textBox1.Text.Trim(),
+                Color = textBox2.Text.Trim()
+            };
+
             try
             {
-                btnRegistrarVehiculo.Enabled = false;
-                Cursor = Cursors.WaitCursor;
-
-                var nuevoVehiculo = new
-                {
-                    ClienteId = clienteId,
-                    Marca = txtApellido.Text.Trim(),
-                    Modelo = txtTelefono.Text.Trim(),
-                    Anio = anio,
-                    Placa = textBox1.Text.Trim(),
-                    Color = textBox2.Text.Trim()
-                };
-
                 using HttpResponseMessage response =
-                    await httpClient.PostAsJsonAsync(
-                        "api/Vehiculos",
-                        nuevoVehiculo);
+                    await httpClient.PostAsJsonAsync("api/Vehiculos", nuevoVehiculo);
 
-                if (!response.IsSuccessStatusCode)
+                if (response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show("Vehículo registrado correctamente.");
+
+                    await CargarVehiculos();
+                    LimpiarCampos();
+                }
+                else
                 {
                     string error = await response.Content.ReadAsStringAsync();
 
                     MessageBox.Show(
-                        error,
-                        "Error al registrar",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-
-                    return;
+                        "No se pudo registrar el vehículo.\n" + error
+                    );
                 }
-
-                MessageBox.Show(
-                    "Vehículo registrado correctamente.",
-                    "Registro exitoso",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                await CargarVehiculos();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Error al registrar el vehículo.\n\n" + ex.Message);
-            }
-            finally
-            {
-                btnRegistrarVehiculo.Enabled = true;
-                Cursor = Cursors.Default;
+                    "Error al registrar el vehículo.\n" + ex.Message
+                );
             }
         }
 
         // EDITAR VEHICULO
-        private async void btnEditarVehiculo_Click(object sender, EventArgs e)
+        private async Task EditarVehiculo()
         {
-            if (vehiculoSeleccionadoId == null)
-            {
-                MessageBox.Show(
-                    "Selecciona un vehículo de la tabla para editar.",
-                    "Seleccionar vehículo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
-                return;
-            }
-
             if (!ValidarCampos(out int clienteId, out int? anio))
                 return;
 
+            var vehiculoActualizado = new
+            {
+                VehiculoId = vehiculoSeleccionadoId.Value,
+                ClienteId = clienteId,
+                Marca = txtApellido.Text.Trim(),
+                Modelo = txtTelefono.Text.Trim(),
+                Anio = anio,
+                Placa = textBox1.Text.Trim(),
+                Color = textBox2.Text.Trim()
+            };
+
             try
             {
-                btnEditarVehiculo.Enabled = false;
-                Cursor = Cursors.WaitCursor;
-
-                var vehiculo = new
-                {
-                    VehiculoId = vehiculoSeleccionadoId.Value,
-                    ClienteId = clienteId,
-                    Marca = txtApellido.Text.Trim(),
-                    Modelo = txtTelefono.Text.Trim(),
-                    Anio = anio,
-                    Placa = textBox1.Text.Trim(),
-                    Color = textBox2.Text.Trim()
-                };
-
                 using HttpResponseMessage response =
                     await httpClient.PutAsJsonAsync(
                         $"api/Vehiculos/{vehiculoSeleccionadoId}",
-                        vehiculo);
+                        vehiculoActualizado
+                    );
 
-                if (!response.IsSuccessStatusCode)
+                if (response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show("Vehículo actualizado correctamente.");
+
+                    await CargarVehiculos();
+                    LimpiarCampos();
+                }
+                else
                 {
                     string error = await response.Content.ReadAsStringAsync();
 
                     MessageBox.Show(
-                        error,
-                        "Error al editar",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-
-                    return;
+                        "No se pudo actualizar el vehículo.\n" + error
+                    );
                 }
-
-                MessageBox.Show(
-                    "Vehículo actualizado correctamente.",
-                    "Edición exitosa",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                await CargarVehiculos();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Error al editar el vehículo.\n\n" + ex.Message);
-            }
-            finally
-            {
-                btnEditarVehiculo.Enabled = true;
-                Cursor = Cursors.Default;
+                    "Error al actualizar el vehículo.\n" + ex.Message
+                );
             }
         }
 
         // ELIMINAR VEHICULO
         private async void btnEliminarVehiculo_Click(object sender, EventArgs e)
         {
-            if (vehiculoSeleccionadoId == null)
+            if (vehiculoSeleccionado == null)
             {
-                MessageBox.Show(
-                    "Selecciona un vehículo de la tabla para eliminar.",
-                    "Seleccionar vehículo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
+                MessageBox.Show("Seleccione un vehículo para eliminar.");
                 return;
             }
 
             DialogResult confirmacion = MessageBox.Show(
-                "¿Estás seguro de que deseas eliminar este vehículo?",
+                "¿Está seguro de que desea eliminar este vehículo?",
                 "Confirmar eliminación",
                 MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+                MessageBoxIcon.Question
+            );
 
             if (confirmacion != DialogResult.Yes)
                 return;
 
             try
             {
-                btnEliminarVehiculo.Enabled = false;
-                Cursor = Cursors.WaitCursor;
-
                 using HttpResponseMessage response =
                     await httpClient.DeleteAsync(
-                        $"api/Vehiculos/{vehiculoSeleccionadoId}");
+                        $"api/Vehiculos/{vehiculoSeleccionado.VehiculoId}"
+                    );
 
-                if (!response.IsSuccessStatusCode)
+                if (response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show("Vehículo eliminado correctamente.");
+
+                    await CargarVehiculos();
+                    LimpiarCampos();
+                }
+                else
                 {
                     string error = await response.Content.ReadAsStringAsync();
 
                     MessageBox.Show(
-                        "No se pudo eliminar el vehículo.\n\n" + error,
-                        "Error al eliminar",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-
-                    return;
+                        "No se pudo eliminar el vehículo.\n" + error
+                    );
                 }
-
-                MessageBox.Show(
-                    "Vehículo eliminado correctamente.",
-                    "Eliminación exitosa",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                await CargarVehiculos();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Error al eliminar el vehículo.\n\n" + ex.Message);
-            }
-            finally
-            {
-                btnEliminarVehiculo.Enabled = true;
-                Cursor = Cursors.Default;
+                    "Error al eliminar el vehículo.\n" + ex.Message
+                );
             }
         }
 
-        // LIMPIAR CAMPOS
+        // BOTON LIMPIAR
+        private void btnLimpiar2_Click(object sender, EventArgs e)
+        {
+            LimpiarCampos();
+        }
+
+        // LIMPIAR CAMPOS Y RESTABLECER FORMULARIO
         private void LimpiarCampos()
         {
-            vehiculoSeleccionadoId = null;
-
             txtClienteID.Clear();
             txtApellido.Clear();
             txtTelefono.Clear();
             txtDireccion.Clear();
             textBox1.Clear();
             textBox2.Clear();
-        }
 
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-        }
+            vehiculoSeleccionadoId = null;
+            vehiculoSeleccionado = null;
 
-        private void btnLimpiar2_Click(object sender, EventArgs e)
-        {
-            LimpiarCampos();
+            dgvVehiculos.ClearSelection();
+
+            btnRegistrarVehiculo.Text = "Registrar vehículo";
         }
     }
 }
