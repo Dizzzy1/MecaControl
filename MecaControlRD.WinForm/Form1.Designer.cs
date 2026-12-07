@@ -40,7 +40,6 @@
             btnInicio = new Button();
             pnlContenido = new Panel();
             pnlActividadReciente = new Panel();
-            dgvActividadReciente = new DataGridView();
             label1 = new Label();
             pnlCardPagos = new Panel();
             lblTotalPagos = new Label();
@@ -60,7 +59,6 @@
             pnlMenu.SuspendLayout();
             pnlContenido.SuspendLayout();
             pnlActividadReciente.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvActividadReciente).BeginInit();
             pnlCardPagos.SuspendLayout();
             pnlCardTrabajos.SuspendLayout();
             pnlCardVehiculos.SuspendLayout();
@@ -82,7 +80,7 @@
             pnlMenu.Dock = DockStyle.Left;
             pnlMenu.Location = new Point(0, 0);
             pnlMenu.Name = "pnlMenu";
-            pnlMenu.Size = new Size(200, 863);
+            pnlMenu.Size = new Size(200, 923);
             pnlMenu.TabIndex = 0;
             // 
             // btnRecordatorios
@@ -99,6 +97,7 @@
             btnRecordatorios.Text = "Recordatorios";
             btnRecordatorios.TextAlign = ContentAlignment.MiddleLeft;
             btnRecordatorios.UseVisualStyleBackColor = false;
+            btnRecordatorios.Click += btnRecordatorios_Click;
             // 
             // btnTrabajos
             // 
@@ -216,7 +215,7 @@
             btnInicio.ForeColor = Color.White;
             btnInicio.Location = new Point(200, 0);
             btnInicio.Name = "btnInicio";
-            btnInicio.Size = new Size(1250, 863);
+            btnInicio.Size = new Size(1250, 923);
             btnInicio.TabIndex = 2;
             btnInicio.Text = "Inicio";
             btnInicio.TextAlign = ContentAlignment.MiddleLeft;
@@ -234,7 +233,7 @@
             pnlContenido.Dock = DockStyle.Fill;
             pnlContenido.Location = new Point(200, 0);
             pnlContenido.Name = "pnlContenido";
-            pnlContenido.Size = new Size(1250, 863);
+            pnlContenido.Size = new Size(1250, 923);
             pnlContenido.TabIndex = 10;
             pnlContenido.Paint += pnlContenido_Paint;
             // 
@@ -242,26 +241,12 @@
             // 
             pnlActividadReciente.AutoScroll = true;
             pnlActividadReciente.BackColor = Color.White;
-            pnlActividadReciente.Controls.Add(dgvActividadReciente);
             pnlActividadReciente.Controls.Add(label1);
-            pnlActividadReciente.Location = new Point(24, 194);
+            pnlActividadReciente.Location = new Point(15, 206);
             pnlActividadReciente.Name = "pnlActividadReciente";
             pnlActividadReciente.Padding = new Padding(8);
-            pnlActividadReciente.Size = new Size(1198, 610);
+            pnlActividadReciente.Size = new Size(1166, 705);
             pnlActividadReciente.TabIndex = 4;
-            // 
-            // dgvActividadReciente
-            // 
-            dgvActividadReciente.AllowUserToAddRows = false;
-            dgvActividadReciente.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvActividadReciente.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvActividadReciente.Location = new Point(13, 56);
-            dgvActividadReciente.Name = "dgvActividadReciente";
-            dgvActividadReciente.ReadOnly = true;
-            dgvActividadReciente.RowHeadersVisible = false;
-            dgvActividadReciente.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvActividadReciente.Size = new Size(153, 83);
-            dgvActividadReciente.TabIndex = 1;
             // 
             // label1
             // 
@@ -282,7 +267,7 @@
             pnlCardPagos.Controls.Add(lblCardPagos);
             pnlCardPagos.Location = new Point(740, 112);
             pnlCardPagos.Name = "pnlCardPagos";
-            pnlCardPagos.Size = new Size(188, 59);
+            pnlCardPagos.Size = new Size(188, 70);
             pnlCardPagos.TabIndex = 3;
             // 
             // lblTotalPagos
@@ -314,7 +299,7 @@
             pnlCardTrabajos.Controls.Add(lblCardTrabajos);
             pnlCardTrabajos.Location = new Point(515, 112);
             pnlCardTrabajos.Name = "pnlCardTrabajos";
-            pnlCardTrabajos.Size = new Size(191, 59);
+            pnlCardTrabajos.Size = new Size(191, 70);
             pnlCardTrabajos.TabIndex = 2;
             // 
             // lblTotalTrabajos
@@ -346,7 +331,7 @@
             pnlCardVehiculos.Controls.Add(lblVehiculos);
             pnlCardVehiculos.Location = new Point(279, 112);
             pnlCardVehiculos.Name = "pnlCardVehiculos";
-            pnlCardVehiculos.Size = new Size(200, 59);
+            pnlCardVehiculos.Size = new Size(200, 70);
             pnlCardVehiculos.TabIndex = 1;
             // 
             // lblTotalVehiculos
@@ -378,7 +363,7 @@
             pnlCardClientes.Controls.Add(lblCardClientes);
             pnlCardClientes.Location = new Point(58, 112);
             pnlCardClientes.Name = "pnlCardClientes";
-            pnlCardClientes.Size = new Size(189, 59);
+            pnlCardClientes.Size = new Size(189, 70);
             pnlCardClientes.TabIndex = 0;
             // 
             // lblTotalClientes
@@ -443,7 +428,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             BackColor = Color.Silver;
-            ClientSize = new Size(1450, 863);
+            ClientSize = new Size(1450, 923);
             Controls.Add(pnlEncabezado);
             Controls.Add(pnlContenido);
             Controls.Add(btnInicio);
@@ -456,7 +441,6 @@
             pnlContenido.ResumeLayout(false);
             pnlActividadReciente.ResumeLayout(false);
             pnlActividadReciente.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvActividadReciente).EndInit();
             pnlCardPagos.ResumeLayout(false);
             pnlCardPagos.PerformLayout();
             pnlCardTrabajos.ResumeLayout(false);
@@ -496,7 +480,6 @@
         private Button btnVehiculos;
         private Button btnClientes;
         private Panel pnlActividadReciente;
-        private DataGridView dgvActividadReciente;
         private Label label1;
         private Button btnRecordatorios;
         private Button btnTrabajos;

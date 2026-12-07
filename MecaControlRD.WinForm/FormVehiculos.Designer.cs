@@ -70,9 +70,9 @@
             // pnldata
             // 
             pnldata.Controls.Add(dgvVehiculos);
-            pnldata.Location = new Point(682, 38);
+            pnldata.Location = new Point(603, 38);
             pnldata.Name = "pnldata";
-            pnldata.Size = new Size(506, 483);
+            pnldata.Size = new Size(544, 483);
             pnldata.TabIndex = 8;
             // 
             // dgvVehiculos
@@ -89,7 +89,7 @@
             dgvVehiculos.ReadOnly = true;
             dgvVehiculos.RowHeadersVisible = false;
             dgvVehiculos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvVehiculos.Size = new Size(506, 483);
+            dgvVehiculos.Size = new Size(544, 483);
             dgvVehiculos.TabIndex = 7;
             // 
             // pnlRegistrarVehiculos
@@ -97,11 +97,12 @@
             pnlRegistrarVehiculos.Controls.Add(pnlGestionVehiculos2);
             pnlRegistrarVehiculos.Location = new Point(29, 38);
             pnlRegistrarVehiculos.Name = "pnlRegistrarVehiculos";
-            pnlRegistrarVehiculos.Size = new Size(603, 483);
+            pnlRegistrarVehiculos.Size = new Size(541, 483);
             pnlRegistrarVehiculos.TabIndex = 7;
             // 
             // pnlGestionVehiculos2
             // 
+            pnlGestionVehiculos2.AutoScroll = true;
             pnlGestionVehiculos2.BackColor = Color.White;
             pnlGestionVehiculos2.Controls.Add(textBox2);
             pnlGestionVehiculos2.Controls.Add(lblColor);
@@ -123,7 +124,7 @@
             pnlGestionVehiculos2.Dock = DockStyle.Fill;
             pnlGestionVehiculos2.Location = new Point(0, 0);
             pnlGestionVehiculos2.Name = "pnlGestionVehiculos2";
-            pnlGestionVehiculos2.Size = new Size(603, 483);
+            pnlGestionVehiculos2.Size = new Size(541, 483);
             pnlGestionVehiculos2.TabIndex = 6;
             // 
             // textBox2
@@ -165,7 +166,7 @@
             btnLimpiar2.BackColor = Color.WhiteSmoke;
             btnLimpiar2.Cursor = Cursors.Hand;
             btnLimpiar2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnLimpiar2.Location = new Point(477, 401);
+            btnLimpiar2.Location = new Point(409, 401);
             btnLimpiar2.Name = "btnLimpiar2";
             btnLimpiar2.Size = new Size(104, 49);
             btnLimpiar2.TabIndex = 12;
@@ -179,7 +180,7 @@
             btnEliminarVehiculo.Cursor = Cursors.Hand;
             btnEliminarVehiculo.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnEliminarVehiculo.ForeColor = Color.Black;
-            btnEliminarVehiculo.Location = new Point(324, 401);
+            btnEliminarVehiculo.Location = new Point(281, 401);
             btnEliminarVehiculo.Name = "btnEliminarVehiculo";
             btnEliminarVehiculo.Size = new Size(104, 49);
             btnEliminarVehiculo.TabIndex = 11;
@@ -192,7 +193,7 @@
             btnEditarVehiculo.Cursor = Cursors.Hand;
             btnEditarVehiculo.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnEditarVehiculo.ForeColor = Color.Black;
-            btnEditarVehiculo.Location = new Point(170, 401);
+            btnEditarVehiculo.Location = new Point(153, 401);
             btnEditarVehiculo.Name = "btnEditarVehiculo";
             btnEditarVehiculo.Size = new Size(104, 49);
             btnEditarVehiculo.TabIndex = 10;
@@ -299,6 +300,7 @@
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
+            AutoScroll = true;
             ClientSize = new Size(1222, 594);
             Controls.Add(panel1);
             Name = "FormVehiculos";

@@ -43,6 +43,7 @@
             txtNombreServicio = new TextBox();
             pnldgvServicios = new Panel();
             dgvServicios = new DataGridView();
+            label1 = new Label();
             pnlContenido4.SuspendLayout();
             panel1.SuspendLayout();
             pnldgvServicios.SuspendLayout();
@@ -51,6 +52,7 @@
             // 
             // pnlContenido4
             // 
+            pnlContenido4.Controls.Add(label1);
             pnlContenido4.Controls.Add(panel1);
             pnlContenido4.Controls.Add(pnldgvServicios);
             pnlContenido4.Dock = DockStyle.Fill;
@@ -218,6 +220,15 @@
             dgvServicios.Size = new Size(461, 419);
             dgvServicios.TabIndex = 0;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(863, 16);
+            label1.Name = "label1";
+            label1.Size = new Size(38, 15);
+            label1.TabIndex = 2;
+            label1.Text = "label1";
+            // 
             // FormServicios
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -227,6 +238,7 @@
             Name = "FormServicios";
             Text = "FormServicios";
             pnlContenido4.ResumeLayout(false);
+            pnlContenido4.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             pnldgvServicios.ResumeLayout(false);
@@ -251,5 +263,6 @@
         private TextBox txtNombreServicio;
         private TextBox txtTiempoEstimado;
         private Label lblRegistrarServicios;
+        private Label label1;
     }
 }
