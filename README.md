@@ -306,18 +306,15 @@ Entre las tareas configuradas se encuentran:
 
 ## 🔮 Mejoras futuras
 
-- Completar la integración de todos los módulos en Android.
-- Ampliar las validaciones y el manejo de errores.
 - Implementar autenticación y autorización de usuarios.
 - Incorporar roles y permisos.
-- Mejorar los reportes de ingresos, pagos y trabajos pendientes.
 - Incorporar notificaciones para los recordatorios.
 - Ampliar la cobertura de pruebas automatizadas.
 - Preparar una versión de producción.
 
 ## 👨‍💻 Autor
 
-**Ronald A. Haché** **Dizzzy1**
+**Ronald A. Haché** --> **Dizzzy1**
 
 Proyecto académico desarrollado como solución de gestión para talleres mecánicos.
 
