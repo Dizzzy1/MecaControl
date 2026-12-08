@@ -26,7 +26,7 @@ jobs:
 
     steps:
       # 1) Descarga el código fuente del repositorio para que el workflow pueda
-      # trabajar con los archivos del proyecto fianl.
+      # trabajar con los archivos del proyecto final.
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -93,13 +93,11 @@ jobs:
           export PATH="$PATH:$HOME/.dotnet/tools"
           dotnet sonarscanner end /d:sonar.token="${SONAR_TOKEN}"
 
-      # 10) Publica los resultados de pruebas en GitHub como un Check/Status,
-      # para que los estudiantes puedan ver en una vista organizada si hubo
-      # fallas o éxito en cada ejecución del pipeline.
+      # 10) Publica los resultados de las pruebas en GitHub.
       - name: Publish test results
-        - uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         if: success() || failure()
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         with:
-        name: .NET test results
-        path: '*/**/*.trx'
-        reporter: dotnet-trx
+          name: .NET test results
+          path: 'TestResults/**/*.trx'
+          reporter: dotnet-trx
