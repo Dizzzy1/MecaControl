@@ -11,13 +11,13 @@ namespace MecaControlRD.Android.Services
             var handler = new SocketsHttpHandler
             {
                 UseProxy = false,
-                ConnectTimeout = TimeSpan.FromSeconds(30)
+                ConnectTimeout = TimeSpan.FromSeconds(15)
             };
 
             httpClient = new HttpClient(handler)
             {
                 BaseAddress = new Uri("http://127.0.0.1:5080/"),
-                Timeout = TimeSpan.FromSeconds(60)
+                Timeout = TimeSpan.FromSeconds(30)
             };
         }
         public HttpClient Http => httpClient;

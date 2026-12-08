@@ -23,6 +23,7 @@ namespace MecaControlRD.Android
             builder.Services.AddSingleton<AppShell>();
             builder.Services.AddSingleton<ClientesPage>();
             builder.Services.AddSingleton<VehiculosPage>();
+            builder.Services.AddSingleton<ServiciosPage>();
 
 #if DEBUG
             builder.Logging.AddDebug();
