@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MecaControlRD.Android.MainPage"
+    Title="Dashboard"
+    BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Encabezado -->
+            <VerticalStackLayout Spacing="5">
+                <Label
+                    Text="MecaControlRD"
+                    FontSize="27"
+                    FontAttributes="Bold"
+                    TextColor="#172554"/>
+
+                <Label
+                    Text="Panel de administración"
+                    FontSize="15"
+                    TextColor="#64748B"/>
+
+                <Label
+                    Text="¡Bienvenido!"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    TextColor="#1E293B"
+                    Margin="0,15,0,0"/>
+
+                <Label
+                    Text="Resumen general del taller"
+                    FontSize="14"
+                    TextColor="#64748B"/>
+            </VerticalStackLayout>
+
+            <!-- Indicadores -->
+            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="12"
+                RowSpacing="12">
+
+                <!-- Clientes -->
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    Padding="15">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="👥 Clientes" FontSize="16"
+                               TextColor="#64748B"/>
+
+                        <Label
+                            x:Name="lblTotalClientes"
+                            Text="0"
+                            FontSize="30"
+                            FontAttributes="Bold"
+                            TextColor="#2563EB"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Vehículos -->
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    Padding="15">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🚗 Vehículos" FontSize="16"
+                               TextColor="#64748B"/>
+
+                        <Label
+                            x:Name="lblTotalVehiculos"
+                            Text="0"
+                            FontSize="30"
+                            FontAttributes="Bold"
+                            TextColor="#16A34A"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Trabajos -->
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    Padding="15">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🔧 Trabajos" FontSize="16"
+                               TextColor="#64748B"/>
+
+                        <Label
+                            x:Name="lblTotalTrabajos"
+                            Text="0"
+                            FontSize="30"
+                            FontAttributes="Bold"
+                            TextColor="#D97706"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Pagos -->
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    Padding="15">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="💰 Pagos" FontSize="16"
+                               TextColor="#64748B"/>
+
+                        <Label
+                            x:Name="lblTotalPagos"
+                            Text="0"
+                            FontSize="30"
+                            FontAttributes="Bold"
+                            TextColor="#8B5CF6"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Estado de carga -->
+            <ActivityIndicator
+                x:Name="IndicadorCarga"
+                IsRunning="False"
+                IsVisible="False"
+                Color="#2563EB"/>
+
+            <Label
+                x:Name="lblEstado"
+                Text="Cargando información..."
+                FontSize="13"
+                TextColor="#64748B"
+                HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -2,6 +2,7 @@
   <Folder Name="/Elementos de la solución/">
     <File Path=".github/workflows/dotnet.yml" />
   </Folder>
+  <Project Path="MecaControlRD.Android/MecaControlRD.Android.csproj" Id="6cd3023f-4a39-4e8e-90c8-57bc3743c192" />
   <Project Path="MecaControlRD.Application/MecaControlRD.Application.csproj" Id="a262d3b7-0767-4722-9d26-3f2918105e6e" />
   <Project Path="MecaControlRD.Blazor/MecaControlRD.Blazor.csproj" />
   <Project Path="MecaControlRD.Domain/MecaControlRD.Domain.csproj" Id="bae87ee5-7041-49b1-bc90-92b06deb9f2b" />

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="MecaControlRD.Android.Pages.ClientesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F4F6F9">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,*"
+          RowSpacing="14">
+
+        <!-- ENCABEZADO -->
+        <VerticalStackLayout Grid.Row="0" Spacing="5">
+            <Label Text="Clientes"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#172554"/>
+
+            <Label Text="Administra los clientes del taller"
+                   FontSize="14"
+                   TextColor="#64748B"/>
+        </VerticalStackLayout>
+
+        <!-- BUSCADOR Y BOTÓN NUEVO -->
+        <VerticalStackLayout Grid.Row="1" Spacing="10">
+
+            <SearchBar x:Name="txtBuscar"
+                       Placeholder="Buscar cliente..."
+                       BackgroundColor="White"
+                       TextChanged="txtBuscar_TextChanged"/>
+
+            <Button Text="+ Nuevo cliente"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="48"
+                    Clicked="btnNuevoCliente_Clicked"/>
+
+        </VerticalStackLayout>
+
+        <!-- FORMULARIO DE REGISTRO -->
+        <Border x:Name="formularioCliente"
+                Grid.Row="2"
+                IsVisible="False"
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeThickness="1"
+                Padding="15">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="14"/>
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Registrar nuevo cliente"
+                       FontSize="19"
+                       FontAttributes="Bold"
+                       TextColor="#172554"/>
+
+                <Entry x:Name="txtNombre"
+                       Placeholder="Nombre"
+                       BackgroundColor="#F8FAFC"/>
+
+                <Entry x:Name="txtApellido"
+                       Placeholder="Apellido"
+                       BackgroundColor="#F8FAFC"/>
+
+                <Entry x:Name="txtTelefono"
+                       Placeholder="Teléfono"
+                       Keyboard="Telephone"
+                       BackgroundColor="#F8FAFC"/>
+
+                <Entry x:Name="txtDireccion"
+                       Placeholder="Dirección"
+                       BackgroundColor="#F8FAFC"/>
+
+                <Label Text="Fecha de registro"
+                       FontSize="13"
+                       TextColor="#64748B"/>
+
+                <DatePicker x:Name="dpFechaRegistro"
+                            Format="dd/MM/yyyy"/>
+
+                <ActivityIndicator x:Name="indicadorRegistro"
+                                   IsRunning="False"
+                                   IsVisible="False"
+                                   Color="#2563EB"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="10">
+
+                    <Button Grid.Column="0"
+                            Text="Cancelar"
+                            BackgroundColor="#E2E8F0"
+                            TextColor="#334155"
+                            CornerRadius="10"
+                            Clicked="btnCancelarCliente_Clicked"/>
+
+                    <Button Grid.Column="1"
+                            x:Name="btnGuardarCliente"
+                            Text="Guardar"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Clicked="btnGuardarCliente_Clicked"/>
+
+                </Grid>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- LISTADO DE CLIENTES -->
+        <CollectionView x:Name="listaClientes"
+                        Grid.Row="3"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    Spacing="8">
+
+                    <Label Text="No hay clientes registrados"
+                           FontSize="16"
+                           TextColor="#64748B"/>
+
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border BackgroundColor="White"
+                            Stroke="#E2E8F0"
+                            StrokeThickness="1"
+                            Padding="15"
+                            Margin="0,0,0,12">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14"/>
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label Text="{Binding Nombre}"
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="#172554"/>
+
+                            <Label Text="{Binding Apellido}"
+                                   FontSize="15"
+                                   TextColor="#334155"/>
+
+                            <Label Text="{Binding Telefono}"
+                                   FontSize="14"
+                                   TextColor="#64748B"/>
+
+                            <Label Text="{Binding Direccion}"
+                                   FontSize="13"
+                                   TextColor="#64748B"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+</ContentView>
