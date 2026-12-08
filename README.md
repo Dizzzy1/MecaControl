@@ -36,6 +36,26 @@ El proyecto busca sustituir los procesos manuales de registro y seguimiento por 
 | GitHub Actions | Integración continua |
 | SonarCloud | Análisis de código, cuando está configurado |
 
+## 📊 Calidad y análisis del código
+
+El proyecto utiliza **SonarCloud** para evaluar continuamente la calidad y seguridad del código fuente.
+
+El análisis permite identificar:
+
+- Vulnerabilidades y posibles problemas de seguridad.
+- Errores y problemas de mantenibilidad (*Code Smells*).
+- Duplicación de código.
+- Cobertura de pruebas automatizadas, cuando se encuentra disponible.
+- Oportunidades de mejora en la estructura y calidad del código.
+
+### Resultados del análisis
+
+Puedes consultar el análisis completo del proyecto en SonarCloud:
+
+[Ver análisis de MecaControlRD en SonarCloud](https://sonarcloud.io/summary/overall?id=Dizzzy1_MecaControl&branch=main)
+
+El análisis se encuentra asociado a la rama principal (`main`) del repositorio.
+
 ## 🏗️ Arquitectura del sistema
 
 El proyecto implementa **Clean Architecture (Arquitectura Limpia)** para separar las responsabilidades, mantener una estructura organizada y reducir el acoplamiento entre las diferentes partes del sistema.
