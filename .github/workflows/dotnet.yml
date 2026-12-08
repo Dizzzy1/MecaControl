@@ -37,6 +37,10 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+            # Instala la carga de trabajo necesaria para compilar MAUI en Android.
+      - name: Install MAUI Android workload
+        run: dotnet workload install maui-android
+
       # 3) Restaura todos los paquetes NuGet y dependencias del proyecto antes
       # de compilar. Esto asegura que el entorno ya tenga todo lo necesario.
       - name: Restore dependencies
